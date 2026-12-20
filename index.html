@@ -1272,6 +1272,10 @@
               <label for="fPickup" data-i18n="lblPickupPlace">픽업 장소 / 항공편</label>
               <input id="fPickup" type="text" placeholder="예: 세부 막탄 공항 / 제이파크 리조트 로비" />
             </div>
+            <div class="field full" id="dropPlaceWrap">
+              <label for="fDrop" data-i18n="lblDropPlace">드랍 장소 / 항공편 (선택)</label>
+              <input id="fDrop" type="text" placeholder="예: 세부 막탄 공항 / 리조트 로비 (미입력 시 픽업과 동일 또는 현장 안내)" />
+            </div>
             <div class="field full">
               <label for="fMemo" data-i18n="lblMemo">요청사항 (오일·강도·아동 동반 등)</label>
               <textarea id="fMemo" placeholder="예: 라벤더 오일 희망, 캐리어 2개 보관 필요"></textarea>
@@ -1777,7 +1781,7 @@
       pkBoth: "픽업+드랍", pkOne: "편도만", pkSelf: "직접 방문",
       pickupNote: "※ 무료 픽드랍은 90분 이상·2인 이상 이용 시 막탄 내 기준으로 지원됩니다.",
       lblPickupTime: "픽업 시간 (현지 시각)",
-      lblPickupPlace: "픽업 장소 / 항공편", lblOneWayPlace: "편도 장소 (픽업 또는 드랍)", errPickupTime: "픽업 시간을 입력해 주세요.", errPickupPlace: "픽업 또는 드랍 장소를 입력해 주세요.",
+      lblPickupPlace: "픽업 장소 / 항공편", lblOneWayPlace: "편도 장소 (픽업 또는 드랍)", lblDropPlace: "드랍 장소 / 항공편 (선택)", errPickupTime: "픽업 시간을 입력해 주세요.", errPickupPlace: "픽업 또는 드랍 장소를 입력해 주세요.",
       lblMemo: "요청사항 (오일·강도·아동 동반 등)",
       btnGenerate: "예약 메시지 만들기",
       altFormText: "구글 폼으로 바로 접수하시겠어요?",
@@ -1798,6 +1802,7 @@
       errDate: "방문 날짜를 선택해 주세요.", errName: "예약자 성함을 입력해 주세요.",
       namePlaceholder: "예: 김혜윤",
       pickupPlaceholder: "예: 세부 막탄 공항 / 제이파크 리조트 로비",
+      dropPlaceholder: "예: 세부 막탄 공항 / 리조트 로비 (미입력 시 현장 안내)",
       memoPlaceholder: "예: 라벤더 오일 희망, 캐리어 2개 보관 필요"
     },
     en: {
@@ -1841,7 +1846,7 @@
       pkBoth: "Round-trip", pkOne: "One-way", pkSelf: "Self-visit",
       pickupNote: "※ Free Mactan pick-up & drop-off applies to 90+ min treatments for 2+ guests.",
       lblPickupTime: "Pick-up Time (PHT)",
-      lblPickupPlace: "Pick-up Location / Flight", lblOneWayPlace: "One-way Location (Pick-up or Drop-off)", errPickupTime: "Please enter your pick-up time.", errPickupPlace: "Please enter the pick-up or drop-off location." ,
+      lblPickupPlace: "Pick-up Location / Flight", lblOneWayPlace: "One-way Location (Pick-up or Drop-off)", lblDropPlace: "Drop-off Location / Flight (Optional)", errPickupTime: "Please enter your pick-up time.", errPickupPlace: "Please enter the pick-up or drop-off location." ,
       lblMemo: "Notes (oil, pressure, kids, luggage)",
       btnGenerate: "Create Booking Message",
       altFormText: "Prefer submitting directly via Google Form?",
@@ -1862,6 +1867,7 @@
       errDate: "Please choose a date.", errName: "Please enter your name.",
       namePlaceholder: "e.g. Hyeyun Kim",
       pickupPlaceholder: "e.g. Mactan Airport / Jpark Resort Lobby",
+      dropPlaceholder: "e.g. Mactan Airport / Resort Lobby (optional)",
       memoPlaceholder: "e.g. Lavender oil, 2 suitcases"
     },
     ja: {
@@ -1905,7 +1911,7 @@
       pkBoth: "往復送迎", pkOne: "片道のみ", pkSelf: "直接来店",
       pickupNote: "※ 無料送迎は90分以上・2名様以上でマクタン島内対象です。",
       lblPickupTime: "お迎え時間 (現地時間)",
-      lblPickupPlace: "お迎え場所・便名", lblOneWayPlace: "片道の場所（お迎え・お送り）", errPickupTime: "お迎え時間をご入力ください。", errPickupPlace: "送迎場所をご入力ください。",
+      lblPickupPlace: "お迎え場所・便名", lblOneWayPlace: "片道の場所（お迎え・お送り）", lblDropPlace: "お送り場所・便名（任意）", errPickupTime: "お迎え時間をご入力ください。", errPickupPlace: "送迎場所をご入力ください。",
       lblMemo: "ご要望 (オイル・強さ・荷物など)",
       btnGenerate: "予約メッセージを作成",
       altFormText: "Googleフォームから直接送信しますか？",
@@ -1926,6 +1932,7 @@
       errDate: "来店日を選択してください。", errName: "お名前を入力してください。",
       namePlaceholder: "例: Taro Yamada",
       pickupPlaceholder: "例: マクタン空港 / ホテルロビー",
+      dropPlaceholder: "例: マクタン空港 / ホテルロビー（任意）",
       memoPlaceholder: "例: ラベンダーオイル希望、スーツケース2個"
     },
     zh: {
@@ -1969,7 +1976,7 @@
       pkBoth: "往返接送", pkOne: "仅单程", pkSelf: "自行前往",
       pickupNote: "※ 免费接送适用于90分钟以上且2位及以上客人的麦克坦岛内接送。",
       lblPickupTime: "接送时间 (当地时间)",
-      lblPickupPlace: "接机地点 / 航班号", lblOneWayPlace: "单程地点（接或送）", errPickupTime: "请输入接送时间。", errPickupPlace: "请输入接送地点。",
+      lblPickupPlace: "接机地点 / 航班号", lblOneWayPlace: "单程地点（接或送）", lblDropPlace: "送机/送回地点 / 航班号（选填）", errPickupTime: "请输入接送时间。", errPickupPlace: "请输入接送地点。",
       lblMemo: "备注 (精油、力度、行李等)",
       btnGenerate: "生成预约消息",
       altFormText: "想直接通过 Google 表单提交吗？",
@@ -1990,6 +1997,7 @@
       errDate: "请选择到店日期。", errName: "请输入预约姓名。",
       namePlaceholder: "例：Wang Wei",
       pickupPlaceholder: "例：麦克坦机场 / 酒店大堂",
+      dropPlaceholder: "例：麦克坦机场 / 酒店大堂（选填）",
       memoPlaceholder: "例：希望薰衣草精油，2件行李"
     }
   };
@@ -2088,6 +2096,7 @@
     $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
     $("#fName").placeholder = dict.namePlaceholder;
     $("#fPickup").placeholder = dict.pickupPlaceholder;
+    if ($("#fDrop")) $("#fDrop").placeholder = dict.dropPlaceholder;
     $("#fMemo").placeholder = dict.memoPlaceholder;
     updateGuestLabel();
     renderCourseRows();
@@ -2215,9 +2224,10 @@
     $("#pickupTimeWrap").style.display = isRound ? "flex" : "none";
     $("#pickupPlaceWrap").style.display = isSelf ? "none" : "flex";
     $("#pickupPlaceWrap").classList.toggle("full", !isRound);
+    if ($("#dropPlaceWrap")) $("#dropPlaceWrap").style.display = isRound ? "flex" : "none";
     const dict = I18N[state.lang];
     $('label[for="fPickup"]').textContent = isRound ? dict.lblPickupPlace : dict.lblOneWayPlace;
-    $("#pickupRadios .radio-pill").forEach((b) => b.classList.toggle("active", b.dataset.val === state.pickupType));
+    $$("#pickupRadios .radio-pill").forEach((b) => b.classList.toggle("active", b.dataset.val === state.pickupType));
   }
 
   $$("#pickupRadios .radio-pill").forEach((btn) => {
@@ -2236,6 +2246,7 @@
     const time = $("#fTime").value;
     const name = $("#fName").value.trim();
     const place = $("#fPickup").value.trim();
+    const dropPlace = $("#fDrop") ? $("#fDrop").value.trim() : "";
     const pickupTime = $("#fPickupTime").value;
     const memo = $("#fMemo").value.trim();
 
@@ -2256,7 +2267,7 @@
     const packLine = state.packId !== "none" && packObj ? packObj[state.lang] : "";
     const pkLabel = state.pickupType === "pickup" ? dict.pkBoth : state.pickupType === "oneway" ? dict.pkOne : dict.pkSelf;
     const pkDetail = state.pickupType === "pickup"
-      ? ` (${pickupTime}${place ? ` · ${place}` : ""})`
+      ? ` (${pickupTime}${place ? ` · ${place}` : ""}${dropPlace ? ` → ${dropPlace}` : ""})`
       : state.pickupType === "oneway" && place
         ? ` (${place})`
         : "";
