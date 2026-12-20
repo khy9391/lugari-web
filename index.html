@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>루가리 스파 초안</title>
+<style>
+  :root {
+    --bg: #16120f;
+    --bg-elev: #211a15;
+    --bg-elev-2: #2b221c;
+    --gold: #d4af6e;
+    --gold-soft: #e6cb99;
+    --gold-dim: rgba(212, 175, 110, 0.28);
+    --gold-line: rgba(212, 175, 110, 0.16);
+    --text: #f5efe6;
+    --text-muted: #c8baaa;
+    --text-subtle: #a39282;
+    --ok: #88c999;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --maxw: 960px;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    background: rgba(22, 18, 15, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .brand-name {
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--text-subtle);
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-right: 8px;
+  }
+  .nav-links a:hover { color: var(--gold-soft); }
+
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--gold-dim);
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 9px;
+    min-height: 36px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: #16120f;
+  }
+  .top-book-btn {
+    display: none;
+    padding: 0 18px;
+    min-height: 38px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #16120f;
+    font-size: 13px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 490px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: brightness(0.68) contrast(1.06);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(22, 18, 15, 0.96) 0%,
+      rgba(22, 18, 15, 0.68) 52%,
+      rgba(22, 18, 15, 0.28) 100%
+    );
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 40px 20px 32px;
+  }
+  .hero-loc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: rgba(212, 175, 110, 0.16);
+    border: 1px solid rgba(212, 175, 110, 0.42);
+    color: var(--gold-soft);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hero-title {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 6.2vw, 40px);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .hero-desc {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--text-muted);
+    max-width: 580px;
+    word-break: keep-all;
+  }
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--gold-soft);
+    font-weight: 600;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 440px;
+  }
+
+  .btn-primary, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 50px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #16120f;
+  }
+  .btn-primary:active { transform: scale(0.98); background: var(--gold-soft); }
+  .btn-outline {
+    background: rgba(22, 18, 15, 0.55);
+    color: var(--text);
+    border-color: var(--gold-dim);
+  }
+  .btn-outline:active { transform: scale(0.98); background: var(--bg-elev-2); }
+
+  /* Sections */
+  .section {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 36px 20px 0;
+  }
+  .section-head { margin-bottom: 18px; }
+  .section-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .section-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  /* Pillars — open editorial hairline grid (no boxy cards) */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    margin-top: 6px;
+  }
+  .pillar {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 22px 12px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pillar:nth-child(1),
+  .pillar:nth-child(3) {
+    border-right: 1px solid var(--gold-line);
+  }
+  .pillar:nth-child(1),
+  .pillar:nth-child(2) {
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .pillar-title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .pillar-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.52;
+    color: var(--text-muted);
+    word-break: keep-all;
+  }
+
+  /* Coupon notice */
+  .coupon-bar {
+    margin-top: 10px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 175, 110, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .coupon-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .coupon-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    line-height: 1.3;
+  }
+  .coupon-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  .coupon-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    min-height: 44px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #16120f;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .happy-notice {
+    margin-bottom: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #d4af6e 0%, #e7cd9a 100%);
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #261d14;
+    word-break: keep-all;
+  }
+  .happy-notice strong {
+    color: #16120f;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .happy-badge {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #16120f;
+    color: #e7cd9a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .flex-notice {
+    margin: 22px 0 0;
+    padding: 18px 4px;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    word-break: keep-all;
+  }
+  .flex-notice strong {
+    display: block;
+    color: var(--gold-soft);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .nearby-box {
+    margin-top: 14px;
+    padding: 14px 15px;
+    border-radius: 12px;
+    background: rgba(212, 175, 110, 0.06);
+    border: 1px solid var(--gold-line);
+    font-size: 13px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    word-break: keep-all;
+  }
+  .nearby-box strong {
+    display: block;
+    color: var(--gold-soft);
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    border: 1px solid var(--gold-dim);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 9px 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #16120f;
+  }
+
+  .price-note {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--text-subtle);
+    line-height: 1.5;
+  }
+  .price-note strong { color: var(--gold-soft); font-weight: 600; }
+
+  /* Menu Grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .menu-card {
+    text-align: left;
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .menu-card.selected {
+    border-color: var(--gold);
+    background: #2a2119;
+  }
+  .menu-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .menu-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .menu-tag {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #16120f;
+    background: var(--gold);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .menu-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.48;
+    word-break: keep-all;
+  }
+  .price-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .price-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212, 175, 110, 0.2);
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .price-chip b { color: var(--gold-soft); font-weight: 700; }
+  .menu-select-hint {
+    font-size: 12px;
+    color: var(--text-subtle);
+    margin-top: 2px;
+  }
+  .menu-card.selected .menu-select-hint { color: var(--ok); font-weight: 600; }
+
+  /* Package Cards */
+  .pack-section {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pack-card {
+    background: linear-gradient(145deg, #251d17 0%, #1d1712 100%);
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pack-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pack-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .pack-badge {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(212, 175, 110, 0.16);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pack-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .pack-opts {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.06);
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .pack-opts strong { color: var(--gold-soft); }
+  .pack-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--gold-line);
+    margin: 4px 0 2px;
+    display: block;
+  }
+  .map-embed {
+    width: 100%;
+    height: 220px;
+    border: 1px solid var(--gold-line);
+    border-radius: 12px;
+    margin-top: 10px;
+    background: var(--bg);
+    display: block;
+  }
+
+  /* Booking Form */
+  .booking-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    overflow: hidden;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    min-width: 0;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    width: 100%;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold-dim);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field input[type="date"] {
+    min-height: 48px;
+    line-height: 22px;
+  }
+  .field input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af6e' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .field textarea {
+    min-height: 82px;
+    resize: vertical;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  /* Multi-course rows */
+  .course-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .course-row {
+    display: grid;
+    grid-template-columns: 1fr 78px auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .course-row.single {
+    grid-template-columns: 1fr;
+  }
+  .course-row select {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 10px 32px 10px 12px;
+  }
+  .qty-select {
+    padding: 10px 24px 10px 10px !important;
+    text-align: center;
+  }
+  .remove-row-btn {
+    width: 38px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .add-course-btn {
+    margin-top: 6px;
+    align-self: flex-start;
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px dashed var(--gold-dim);
+    background: transparent;
+    color: var(--gold-soft);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .course-helper {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    min-height: 48px;
+    padding: 0 6px;
+  }
+  .stepper button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg-elev-2);
+    color: var(--gold-soft);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .stepper span {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .radio-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .radio-pill {
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold-dim);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  .radio-pill.active {
+    background: rgba(212, 175, 110, 0.18);
+    border-color: var(--gold);
+    color: var(--gold-soft);
+  }
+
+  .pickup-note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-subtle);
+    line-height: 1.45;
+  }
+
+  .form-error {
+    color: #f28b82;
+    font-size: 13px;
+    min-height: 18px;
+    margin-top: 8px;
+  }
+
+  .submit-center {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .alt-form-row {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .alt-form-row a {
+    flex-shrink: 0;
+    color: var(--gold-soft);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Summary panel */
+  .summary-panel {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--gold);
+  }
+  .summary-panel.visible { display: block; }
+  .summary-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .summary-text {
+    margin: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg-elev);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .summary-actions {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .copy-feedback {
+    font-size: 12.5px;
+    color: var(--ok);
+    text-align: center;
+    min-height: 18px;
+    margin-top: 8px;
+  }
+
+  /* Location card */
+  .info-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+  }
+  .info-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .info-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .info-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .info-val {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .info-val-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .map-btn-wrap {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .map-btn-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-dim);
+    background: rgba(212, 175, 110, 0.10);
+    color: var(--gold-soft);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .map-btn-inline svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Social Icon Grid */
+  .social-heading {
+    margin: 18px 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .social-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    min-height: 52px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--gold-line);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .social-tile:active { background: var(--bg-elev-2); border-color: var(--gold); }
+  .social-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .social-icon svg { width: 18px; height: 18px; }
+  .ic-kakao { background: #fee500; color: #191919; }
+  .ic-wa { background: #25d366; color: #ffffff; }
+  .ic-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #ffffff; }
+  .ic-fb { background: #1877f2; color: #ffffff; }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 15px 16px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    word-break: keep-all;
+  }
+  .faq-q span:last-child {
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: transform 0.18s;
+  }
+  .faq-item.open .faq-q span:last-child { transform: rotate(45deg); }
+  .faq-a {
+    display: none;
+    padding: 0 16px 15px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  .owner-cta {
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: rgba(212, 175, 110, 0.08);
+    border: 1px solid var(--gold-dim);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .owner-cta p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .owner-cta strong { color: var(--gold-soft); }
+
+  footer {
+    max-width: var(--maxw);
+    margin: 36px auto 0;
+    padding: 20px 20px 14px;
+    border-top: 1px solid var(--gold-line);
+    font-size: 12px;
+    color: var(--text-subtle);
+    line-height: 1.6;
+  }
+
+  /* Sticky mobile bottom CTA */
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(22, 18, 15, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--gold-dim);
+  }
+  .sticky-cta .btn-outline {
+    flex: 0 0 auto;
+    padding: 0 18px;
+    min-height: 48px;
+    font-size: 14px;
+  }
+  .sticky-cta .btn-primary {
+    flex: 1;
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .ch-global { display: none; }
+  .lang-global .ch-ko { display: none; }
+  .lang-global .ch-global { display: inline-flex; }
+
+  @media (min-width: 720px) {
+    .nav-links { display: flex; }
+    .top-book-btn { display: inline-flex; }
+    .pillars { grid-template-columns: repeat(4, 1fr); }
+    .pillar:nth-child(1),
+    .pillar:nth-child(2) { border-bottom: 0; }
+    .pillar:not(:last-child) { border-right: 1px solid var(--gold-line); }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .pack-section { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid .full { grid-column: 1 / -1; }
+    .social-grid { grid-template-columns: repeat(4, 1fr); }
+    .summary-actions { grid-template-columns: 1fr 1fr 1fr; }
+    .owner-cta { flex-direction: row; align-items: center; justify-content: space-between; }
+    .sticky-cta { display: none; }
+    body { padding-bottom: 48px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-name">LUGARI</span>
+      <span class="brand-sub" data-i18n="brandSub">LG GARDEN 2F · MACTAN</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="nav-links">
+        <a href="#menu" data-i18n="navMenu">코스·가격</a>
+        <a href="#reserve" data-i18n="navReserve">예약하기</a>
+        <a href="#location" data-i18n="navLocation">오시는 길</a>
+        <a href="#faq" data-i18n="navFaq">자주 묻는 질문</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ko" type="button" aria-label="한국어">KO</button>
+        <button class="lang-btn" data-lang="en" type="button" aria-label="English">EN</button>
+        <button class="lang-btn" data-lang="ja" type="button" aria-label="日本語">JP</button>
+        <button class="lang-btn" data-lang="zh" type="button" aria-label="中文">CN</button>
+      </div>
+      <a class="top-book-btn" href="#reserve" data-i18n="ctaBook">예약하기</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-bg" src="hero.jpg" alt="Cebu Lugari Beauty & Spa Reception" />
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="hero-loc-tag" data-i18n="heroBadge">📍 세부 막탄 번화가 · LG가든 2층</div>
+        <h1 class="hero-title" data-i18n-html="heroTitle">막탄 중심 LG가든 2층,<br>가장 편안한 스파 휴식</h1>
+        <p class="hero-desc" data-i18n-html="heroDesc">최고급 베드와 시설을 전면 리뉴얼한 루가리 스파.<br>24시간 운영, 무료 픽드랍, 짐보관·샤워까지 한 번에 이용하세요.</p>
+        <div class="hero-meta-row">
+          <span data-i18n="metaHours">24시간 연중무휴</span>
+          <span data-i18n="metaStart">발 마사지 800₱~</span>
+          <span data-i18n="metaPickup">90분·2인 무료 픽드랍</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#reserve" data-i18n="ctaBookNow">바로 예약 신청하기</a>
+          <a class="btn-outline" href="#menu" data-i18n="ctaSeeMenu">코스·가격 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="happy-notice">
+        <span data-i18n-html="happyText"><strong>해피아워 · 09:00 ~ 14:00</strong><br>전 품목·전 상품 20% 할인 적용</span>
+        <span class="happy-badge" data-i18n="happyBadge">20% OFF</span>
+      </div>
+      <div class="flex-notice" data-i18n-html="flexNotice">
+        <strong>픽업·드랍 시간 자유 조율 가능</strong>
+        도착하자마자 마사지 받지 않아도 괜찮아요. 예를 들어 12시에 픽업해 LG가든에서 식사·쇼핑 후 3시에 마사지, 끝나고 저녁 먹고 7시에 드랍도 가능합니다.
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <p class="pillar-title" data-i18n="p1t">24시간 운영</p>
+          <p class="pillar-desc" data-i18n-html="p1d">새벽 도착·심야 출국도<br>시간 걱정 없이 이용</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-title" data-i18n="p2t">무료 픽드랍</p>
+          <p class="pillar-desc" data-i18n-html="p2d">90분·2인 이상 이용 시<br>막탄 내 무료 지원</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-title" data-i18n="p3t">한국어·영어 상담</p>
+          <p class="pillar-desc" data-i18n-html="p3d">카카오톡·WhatsApp으로<br>간편하게 예약 조율</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-title" data-i18n="p4t">짐보관·샤워</p>
+          <p class="pillar-desc" data-i18n-html="p4d">체크아웃 후 캐리어 보관<br>및 온수 샤워 완비</p>
+        </div>
+      </div>
+
+      <div class="coupon-bar">
+        <div class="coupon-copy">
+          <span class="coupon-title" data-i18n="couponTitle">첫 방문 10% 할인 쿠폰</span>
+          <span class="coupon-sub" data-i18n="couponSub">카카오톡 채널 추가 시 발급</span>
+        </div>
+        <a class="coupon-link" href="https://pf.kakao.com/_xiNwbX" data-i18n="couponBtn">쿠폰 받기</a>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="menuTitle">코스 및 가격 안내</h2>
+        <p class="section-sub" data-i18n="menuSub">원하시는 코스를 누르시면 아래 예약 신청서에 자동으로 선택됩니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all" type="button" data-i18n="tabAll">전체</button>
+        <button class="tab" data-filter="popular" type="button" data-i18n="tabPop">추천·기본</button>
+        <button class="tab" data-filter="premium" type="button" data-i18n="tabPrem">프리미엄·네손</button>
+      </div>
+
+      <p class="price-note" data-i18n-html="priceNote">
+        <strong>공식 메뉴판 기준 (페소)</strong> · 가장 많이 찾으시는 합리적인 코스부터 순서대로 정리했습니다.
+      </p>
+
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <!-- Airport Packs as separate clear add-on cards -->
+      <div class="pack-section" id="packs">
+        <div class="pack-card">
+          <div class="pack-head">
+            <h3 class="pack-title" data-i18n="pk1Title">공항 0.5박 입국팩</h3>
+            <span class="pack-badge" data-i18n="pk1Badge">마사지 + 인당 10,000원</span>
+          </div>
+          <img class="pack-img" src="breakfast.jpg" alt="Fresh mango and pandesal breakfast at Lugari Spa" />
+          <p class="pack-desc" data-i18n="pk1Desc">새벽·오전 세부 공항 도착 후 바로 쉬고 싶으실 때 추천합니다. 공항 픽업, 선택한 마사지, 프라이빗 룸 휴식(취침), 신선한 생망고와 판데살 조식까지 한 번에 포함됩니다.</p>
+          <div class="pack-opts" data-i18n-html="pk1Opts">
+            <strong>이용 예시</strong> · 아로마 오일 90분 + 0.5박 입국팩<br>
+            <strong>조식 안내</strong> · 달콤한 생망고와 필리핀 국민 빵 판데살(Pandesal), 잼·음료 제공
+          </div>
+        </div>
+        <div class="pack-card">
+          <div class="pack-head">
+            <h3 class="pack-title" data-i18n="pk2Title">세부 굿바이 출국팩</h3>
+            <span class="pack-badge" data-i18n="pk2Badge">2가지 옵션 선택</span>
+          </div>
+          <p class="pack-desc" data-i18n="pk2Desc">리조트 체크아웃 후 비행기 탑승 전까지 짐보관·샤워·공항 드랍을 편하게 해결하세요. 룸 휴식 여부에 따라 두 가지 중 고르실 수 있습니다.</p>
+          <div class="pack-opts" data-i18n-html="pk2Opts">
+            <strong>옵션 A · 룸 휴식 포함</strong> — 마사지 후 룸 휴식 + 짐보관 + 샤워 + 공항 드랍 (<strong>인당 5,000원 추가</strong>)<br>
+            <strong>옵션 B · 룸 휴식 미포함</strong> — 마사지 후 짐보관 + 샤워 + 공항 드랍 (<strong>마사지 금액 10% 할인</strong>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reserve">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="resTitle">간편 예약 신청</h2>
+        <p class="section-sub" data-i18n="resSub">일행마다 다른 코스를 골라도 한 번에 깔끔하게 예약 메시지를 만들 수 있습니다.</p>
+      </div>
+
+      <div class="booking-box">
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label data-i18n="lblCourse">선택 코스 (인원별 추가 가능)</label>
+              <div class="course-rows" id="courseRows"></div>
+              <button type="button" class="add-course-btn" id="addCourseBtn" data-i18n="btnAddCourse">+ 다른 코스 추가</button>
+              <p class="course-helper" data-i18n="courseHelper">※ 아직 코스를 정하지 못하셨다면 "미정 (현장 상담 후 결정)"을 선택해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="fPack" data-i18n="lblPack">입국팩 · 출국팩 추가 (선택)</label>
+              <select id="fPack"></select>
+            </div>
+            <div class="field">
+              <label for="fDate" data-i18n="lblDate">방문 날짜</label>
+              <input id="fDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="fTime" data-i18n="lblTime">희망 시간 (현지 시각)</label>
+              <select id="fTime"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblGuests">총 인원</label>
+              <div class="stepper">
+                <button type="button" id="guestMinus" aria-label="Decrease guests">−</button>
+                <span id="guestCount">2명</span>
+                <button type="button" id="guestPlus" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fName" data-i18n="lblName">예약자 성함</label>
+              <input id="fName" type="text" placeholder="예: 김혜윤" />
+            </div>
+            <div class="field full">
+              <label data-i18n="lblPickupType">픽업·드랍 필요 여부</label>
+              <div class="radio-row" id="pickupRadios">
+                <button type="button" class="radio-pill active" data-val="pickup" data-i18n="pkBoth">픽업+드랍</button>
+                <button type="button" class="radio-pill" data-val="oneway" data-i18n="pkOne">편도만</button>
+                <button type="button" class="radio-pill" data-val="self" data-i18n="pkSelf">직접 방문</button>
+              </div>
+              <p class="pickup-note" data-i18n="pickupNote">※ 무료 픽드랍은 90분 이상·2인 이상 이용 시 막탄 내 기준으로 지원됩니다.</p>
+            </div>
+            <div class="field" id="pickupTimeWrap">
+              <label for="fPickupTime" data-i18n="lblPickupTime">픽업 시간 (현지 시각)</label>
+              <select id="fPickupTime"></select>
+            </div>
+            <div class="field" id="pickupPlaceWrap">
+              <label for="fPickup" data-i18n="lblPickupPlace">픽업 장소 / 항공편 (선택)</label>
+              <input id="fPickup" type="text" placeholder="예: 세부 막탄 공항 / 제이파크 리조트 로비" />
+            </div>
+            <div class="field full">
+              <label for="fMemo" data-i18n="lblMemo">요청사항 (오일·강도·아동 동반 등)</label>
+              <textarea id="fMemo" placeholder="예: 라벤더 오일 희망, 캐리어 2개 보관 필요"></textarea>
+            </div>
+          </div>
+
+          <div class="form-error" id="formError"></div>
+
+          <button type="submit" class="btn-primary submit-center" data-i18n="btnGenerate">
+            예약 메시지 만들기
+          </button>
+        </form>
+
+        <div class="alt-form-row">
+          <span data-i18n="altFormText">구글 폼으로 바로 접수하시겠어요?</span>
+          <a href="https://forms.gle/ZydoMfnWKZ2tBevx8" data-i18n="altFormLink">구글 예약폼 열기 →</a>
+        </div>
+
+        <div class="summary-panel" id="summaryPanel">
+          <p class="summary-title" data-i18n="sumTitle">예약 메시지가 준비됐어요</p>
+          <pre class="summary-text" id="summaryText"></pre>
+          <div class="summary-actions">
+            <button type="button" class="btn-primary" id="btnCopy" data-i18n="btnCopy">전체 선택하기</button>
+            <a class="btn-outline ch-ko" href="https://pf.kakao.com/_xiNwbX" data-i18n="btnKakao">카카오톡 열기</a>
+            <a class="btn-outline ch-ko" href="tel:+639952839211" data-i18n="btnCall">전화 걸기</a>
+            <a class="btn-outline ch-global" href="tel:+639952839211" data-i18n="btnCall">Call</a>
+            <a class="btn-outline ch-global" href="sms:+639952839211" data-i18n="btnSms">SMS</a>
+            <a class="btn-outline ch-global" href="https://wa.me/639952839211" data-i18n="btnWhatsApp">WhatsApp</a>
+            <a class="btn-outline ch-global" href="https://www.instagram.com/cebu_lugari_spa_/" data-i18n="btnIg">Instagram</a>
+            <a class="btn-outline ch-global" href="https://www.facebook.com/flower.tree.lg.garden">Facebook</a>
+          </div>
+          <div class="copy-feedback" id="copyFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="locTitle">오시는 길 · 문의 채널</h2>
+        <p class="section-sub" data-i18n="locSub">막탄 중심 번화가 LG가든 워크 2층에 있어 찾기 쉽습니다.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="info-label" data-i18n="lblAddr">주소</span>
+            <span class="info-val" data-i18n="valAddrKo">세부 막탄 LG가든 2층 (LG Garden Walk)</span>
+            <span class="info-val-sub">LG Garden 2nd floor, M.L. Quezon National Highway, Mactan, Lapu-Lapu, 6015 Cebu</span>
+            <iframe class="map-embed" src="https://maps.google.com/maps?q=10.307311,124.009667&amp;z=13&amp;output=embed" title="Cebu Lugari Beauty & Spa and Mactan Airport area map" loading="lazy"></iframe>
+            <div class="map-btn-wrap">
+              <a class="map-btn-inline" href="https://maps.google.com/?q=Cebu+Lugari+Beauty+%26+Spa" data-i18n-html="btnMap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                구글 지도 열기
+              </a>
+            </div>
+            <div class="nearby-box" data-i18n-html="nearbyText">
+              <strong>LG가든 주변 편의시설</strong>
+              메트로 마트, 망이나살(Mang Inasal), 맛집·식당, 카페, 네일샵, 기념품샵이 한 곳에 모여 있어 마사지 전후 식사·쇼핑 동선이 매우 편리합니다.
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label" data-i18n="lblHours">영업시간</span>
+            <span class="info-val" data-i18n="valHours">24시간 연중무휴</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label" data-i18n="lblPhone">전화 문의</span>
+            <a class="info-val" href="tel:+639952839211" style="text-decoration: underline; text-underline-offset: 3px;">+63 995 283 9211</a>
+          </div>
+        </div>
+
+        <p class="social-heading" data-i18n="socialHeading">공식 채널로 바로 문의하기</p>
+        <div class="social-grid">
+          <a class="social-tile" href="https://pf.kakao.com/_xiNwbX">
+            <span class="social-icon ic-kakao" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.36 4.72 6.76-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.16-.11 2.6-1.76 3.66-2.48.67.1 1.37.15 2.07.15 5.52 0 10-3.58 10-7.92S17.52 3 12 3z"/></svg>
+            </span>
+            <span data-i18n="chKakao">카카오톡 채널</span>
+          </a>
+          <a class="social-tile" href="https://wa.me/639952839211">
+            <span class="social-icon ic-wa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.14 6.44 6.59 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+            </span>
+            <span>WhatsApp</span>
+          </a>
+          <a class="social-tile" href="https://www.instagram.com/cebu_lugari_spa_/">
+            <span class="social-icon ic-ig" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span>Instagram</span>
+          </a>
+          <a class="social-tile" href="https://www.facebook.com/flower.tree.lg.garden">
+            <span class="social-icon ic-fb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+            </span>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="faqTitle">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+
+      <div class="owner-cta">
+        <p data-i18n-html="ownerNote"><strong>이 초안에서 더 손볼 부분이 있나요?</strong> 망고 조식 사진 추가나 문구 수정 등 편하게 말씀해 주세요.</p>
+        <a class="btn-outline" href="prompt:루가리 스파 초안 웹페이지 수정하고 싶어." data-i18n="btnEdit">수정 요청하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Cebu Lugari Beauty &amp; Spa · LG Garden 2nd Floor, Mactan, Cebu
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="btn-outline ch-ko" href="https://pf.kakao.com/_xiNwbX" data-i18n="ctaKakaoShort">카톡 문의</a>
+    <a class="btn-outline ch-global" href="tel:+639952839211" data-i18n="btnCall">Call</a>
+    <a class="btn-primary" href="#reserve" data-i18n="ctaBookNow">바로 예약 신청하기</a>
+  </div>
+
+<script>
+  // Ordered by popularity & affordability first, Kids Growth Massage last!
+  const COURSES = [
+    {
+      id: "combo100",
+      cat: "popular",
+      tag: { ko: "1위 · 베스트", en: "#1 Best", ja: "1位・人気", zh: "No.1 热卖" },
+      name: {
+        ko: "100분 콤보 마사지",
+        en: "100min Combo Massage",
+        ja: "100分 コンボマッサージ",
+        zh: "100分钟 组合按摩"
+      },
+      desc: {
+        ko: "드라이 30분 + 아로마 오일 70분으로 전신 긴장 해소",
+        en: "30 min dry massage + 70 min aroma oil therapy",
+        ja: "ドライ30分＋アロマオイル70分で全身のコリを解消",
+        zh: "30分钟干压 + 70分钟香薰精油全身放松"
+      },
+      prices: [{ dur: "100m", p: "1,200" }]
+    },
+    {
+      id: "aroma",
+      cat: "popular",
+      tag: { ko: "추천", en: "Popular", ja: "おすすめ", zh: "推荐" },
+      name: {
+        ko: "아로마 오일 마사지",
+        en: "Aroma Oil Massage",
+        ja: "アロマオイルマッサージ",
+        zh: "香薰精油按摩"
+      },
+      desc: {
+        ko: "페퍼민트·라벤더·그린티 오일 선택 가능, 전신 릴랙싱",
+        en: "Choice of peppermint, lavender, or green tea oil",
+        ja: "ペパーミント・ラベンダー・グリーンティーから選択",
+        zh: "可选薄荷、薰衣草或绿茶精油全身放松"
+      },
+      prices: [{ dur: "60m", p: "900" }, { dur: "90m", p: "1,200" }, { dur: "120m", p: "1,400" }]
+    },
+    {
+      id: "dry",
+      cat: "popular",
+      tag: null,
+      name: {
+        ko: "드라이 건식 마사지",
+        en: "Dry Massage",
+        ja: "ドライマッサージ",
+        zh: "干压按摩"
+      },
+      desc: {
+        ko: "오일 없이 숙련된 손길로 뭉친 근육을 풀어주는 집중 케어",
+        en: "Oil-free acupressure relieving deep muscle fatigue",
+        ja: "オイルなしの手技でコリを深くほぐす指圧ケア",
+        zh: "无需精油，通过指压深层舒缓肌肉疲劳"
+      },
+      prices: [{ dur: "60m", p: "900" }, { dur: "90m", p: "1,200" }]
+    },
+    {
+      id: "foot",
+      cat: "popular",
+      tag: null,
+      name: {
+        ko: "발(하체) 마사지",
+        en: "Foot & Leg Massage",
+        ja: "フット＆レッグマッサージ",
+        zh: "足部及下肢按摩"
+      },
+      desc: {
+        ko: "투어 후 부은 종아리와 발의 피로를 풀어주는 집중 관리",
+        en: "Relieves swelling and fatigue in legs and feet",
+        ja: "ツアー後のむくみや足の疲れを集中的にケア",
+        zh: "舒缓行程后的小腿肿胀与足部疲劳"
+      },
+      prices: [{ dur: "60m", p: "800" }, { dur: "90m", p: "1,100" }]
+    },
+    {
+      id: "coconut",
+      cat: "premium",
+      tag: null,
+      name: {
+        ko: "코코넛 오일 마사지",
+        en: "Coconut Oil Massage",
+        ja: "ココナッツオイルマッサージ",
+        zh: "椰子油按摩"
+      },
+      desc: {
+        ko: "풍부한 보습으로 부드러운 피부와 장벽 보호 영양 관리",
+        en: "Deep hydration and nourishment for silky smooth skin",
+        ja: "高い保湿力でなめらかな肌へ導く栄養ケア",
+        zh: "深层滋润保湿，呵护柔滑肌肤"
+      },
+      prices: [{ dur: "60m", p: "1,000" }, { dur: "90m", p: "1,300" }, { dur: "120m", p: "1,500" }]
+    },
+    {
+      id: "aloe",
+      cat: "premium",
+      tag: null,
+      name: {
+        ko: "알로에 젤 마사지",
+        en: "Aloe Gel Massage",
+        ja: "アロエジェルマッサージ",
+        zh: "芦荟胶按摩"
+      },
+      desc: {
+        ko: "자외선에 자극받은 피부를 즉각적으로 진정시키는 수딩 케어",
+        en: "Soothing care that calms sun-irritated skin right away",
+        ja: "紫外線で火照った肌をすばやく鎮静する保湿ケア",
+        zh: "晒后即刻舒缓修护受刺激肌肤"
+      },
+      prices: [{ dur: "60m", p: "1,000" }, { dur: "90m", p: "1,300" }, { dur: "120m", p: "1,500" }]
+    },
+    {
+      id: "peppermint",
+      cat: "premium",
+      tag: null,
+      name: {
+        ko: "박하 오일 마사지",
+        en: "Peppermint Oil Massage",
+        ja: "ペパーミントオイルマッサージ",
+        zh: "薄荷精油按摩"
+      },
+      desc: {
+        ko: "천연 박하(Efficascent) 오일로 상쾌한 활력 충전",
+        en: "Refreshing vitality boost with natural Efficascent oil",
+        ja: "天然ペパーミントオイルで爽やかにリフレッシュ",
+        zh: "天然薄荷精油带来清爽活力放松"
+      },
+      prices: [{ dur: "60m", p: "1,000" }, { dur: "90m", p: "1,300" }, { dur: "120m", p: "1,500" }]
+    },
+    {
+      id: "hotstone",
+      cat: "premium",
+      tag: { ko: "프리미엄", en: "Premium", ja: "プレミアム", zh: "尊享" },
+      name: {
+        ko: "핫스톤 마사지",
+        en: "Hot Stone Massage",
+        ja: "ホットストーンマッサージ",
+        zh: "热石按摩"
+      },
+      desc: {
+        ko: "따뜻한 화산석의 온기로 어깨·등·허리 묵직한 피로 해소",
+        en: "Warm volcanic stones melt away deep muscle tension",
+        ja: "温かい火山石で肩・背中・腰の疲れを芯から解消",
+        zh: "温热火山石深度舒缓肩颈与腰背酸痛"
+      },
+      prices: [{ dur: "90m", p: "1,400" }, { dur: "120m", p: "1,600" }]
+    },
+    {
+      id: "four_aroma",
+      cat: "premium",
+      tag: { ko: "네손", en: "4-Hand", ja: "4ハンド", zh: "四手" },
+      name: {
+        ko: "네손 아로마 마사지",
+        en: "Four-Hand Aroma Massage",
+        ja: "フォーハンド アロマ",
+        zh: "四手香薰按摩"
+      },
+      desc: {
+        ko: "두 명의 테라피스트가 선사하는 두 배의 피로 회복",
+        en: "Two therapists working in harmony for double relief",
+        ja: "2名のセラピストによる息の合った極上ケア",
+        zh: "两位技师同步手法，双倍舒缓疲劳"
+      },
+      prices: [{ dur: "90m", p: "1,700" }, { dur: "120m", p: "1,900" }]
+    },
+    {
+      id: "four_stone",
+      cat: "premium",
+      tag: { ko: "네손", en: "4-Hand", ja: "4ハンド", zh: "四手" },
+      name: {
+        ko: "네손 핫스톤 마사지",
+        en: "Four-Hand Hot Stone Massage",
+        ja: "フォーハンド ホットストーン",
+        zh: "四手热石按摩"
+      },
+      desc: {
+        ko: "네 손의 시너지와 화산석의 온기로 에너지 회복 극대화",
+        en: "Four-hand synergy combined with heated volcanic stones",
+        ja: "4手の相乗効果と火山石の温もりで疲労回復",
+        zh: "四手协同与温热火山石深度唤醒活力"
+      },
+      prices: [{ dur: "90m", p: "1,900" }, { dur: "120m", p: "2,100" }]
+    },
+    {
+      id: "kids",
+      cat: "popular",
+      tag: null,
+      name: {
+        ko: "성장 어린이 마사지",
+        en: "Kids Growth Massage",
+        ja: "キッズマッサージ",
+        zh: "儿童成长按摩"
+      },
+      desc: {
+        ko: "아이들 컨디션에 맞춘 부드러운 근육 이완 케어",
+        en: "Gentle customized care for children's relaxation",
+        ja: "お子さまに合わせた優しいリラックス施術",
+        zh: "为儿童定制的轻柔放松按摩护理"
+      },
+      prices: [{ dur: "60m", p: "800" }, { dur: "90m", p: "1,100" }, { dur: "120m", p: "1,300" }]
+    }
+  ];
+
+  const UNDECIDED_LABEL = {
+    ko: "미정 (현장 상담 후 결정)",
+    en: "Undecided (Decide at spa)",
+    ja: "未定 (来店後に相談)",
+    zh: "未定 (到店咨询后决定)"
+  };
+
+  const PACK_OPTIONS = [
+    {
+      id: "none",
+      ko: "선택 안 함 (일반 마사지 이용)",
+      en: "None (Regular massage)",
+      ja: "なし (通常マッサージ)",
+      zh: "不选择 (普通按摩)"
+    },
+    {
+      id: "arrival",
+      ko: "공항 0.5박 입국팩 (+10,000원/인 · 픽업+휴식+망고 조식)",
+      en: "Airport Arrival Pack (+KRW 10,000/person · pick-up, rest, mango breakfast)",
+      ja: "到着 0.5泊パック (+10,000ウォン/名 · 空港迎+休憩+マンゴー朝食)",
+      zh: "机场 0.5晚入境套餐 (+10,000韩元/人 · 接机+休息+芒果早餐)"
+    },
+    {
+      id: "departure_room",
+      ko: "굿바이 출국팩 · 룸 휴식 포함 (+5,000원/인 · 짐보관+샤워+공항 드랍)",
+      en: "Departure Pack w/ Room Rest (+KRW 5,000/person · storage, shower, drop-off)",
+      ja: "出発パック・休憩あり (+5,000ウォン/名 · 荷物+シャワー+送迎)",
+      zh: "离境套餐·含房间休息 (+5,000韩元/人 · 寄存+淋浴+送机)"
+    },
+    {
+      id: "departure_noroom",
+      ko: "굿바이 출국팩 · 룸 휴식 미포함 (마사지 10% 할인 · 짐보관+샤워+드랍)",
+      en: "Departure Pack w/o Room Rest (10% off massage · storage, shower, drop-off)",
+      ja: "出発パック・休憩なし (マッサージ10%OFF · 荷物+シャワー+送迎)",
+      zh: "离境套餐·不含休息 (按摩9折 · 寄存+淋浴+送机)"
+    }
+  ];
+
+  const FAQS = [
+    {
+      q: {
+        ko: "무료 픽업·드랍 조건이 어떻게 되나요?",
+        en: "What are the conditions for free pick-up & drop-off?",
+        ja: "無料送迎の条件を教えてください。",
+        zh: "免费接送的条件是什么？"
+      },
+      a: {
+        ko: "90분 이상 코스를 2인 이상 이용하실 경우 막탄 내 리조트·식당·공항 연계 픽드랍을 무료로 지원합니다. 일부 외곽 지역은 추가 요금이 발생할 수 있어 예약 시 장소를 함께 적어 주세요.",
+        en: "Free pick-up & drop-off within Mactan is available for bookings of 2+ guests choosing a 90-min or longer treatment. Outer areas may carry a small fee.",
+        ja: "90分以上のコースを2名様以上でご利用の場合、マクタン島内の送迎が無料です。一部エリアは追加料金が発生する場合があります。",
+        zh: "2位及以上客人预约90分钟及以上项目时，可享受麦克坦岛内免费接送。部分较远区域可能收取少量费用。"
+      }
+    },
+    {
+      q: {
+        ko: "공항 0.5박 입국팩과 굿바이 출국팩 가격은 어떻게 되나요?",
+        en: "How are the Arrival & Departure packs priced?",
+        ja: "到着パック・出発パックの料金は？",
+        zh: "入境套餐和离境套餐如何收费？"
+      },
+      a: {
+        ko: "0.5박 입국팩은 선택한 마사지 비용에 인당 10,000원 추가(공항 픽업·휴식·망고 조식 포함)됩니다. 굿바이 출국팩은 룸 휴식 포함 시 인당 5,000원 추가, 룸 휴식 미포함 시 마사지 금액에서 10% 할인해 드립니다.",
+        en: "Arrival Pack adds KRW 10,000/person to your massage (includes pick-up, rest, and mango breakfast). Departure Pack is either +KRW 5,000/person with room rest, or 10% off massage without room rest.",
+        ja: "到着パックはマッサージ料金＋10,000ウォン/名（送迎・休憩・マンゴー朝食付き）。出発パックは休憩あり＋5,000ウォン/名、休憩なしはマッサージ10%OFFです。",
+        zh: "入境套餐在按摩价格基础上每人加收10,000韩元（含接机、休息及芒果早餐）。离境套餐含休息每人加收5,000韩元，不含休息享按摩9折。"
+      }
+    },
+    {
+      q: {
+        ko: "결제는 어떤 방법으로 할 수 있나요?",
+        en: "What payment methods are accepted?",
+        ja: "支払い方法は何が使えますか？",
+        zh: "支持哪些付款方式？"
+      },
+      a: {
+        ko: "현장 페소나 달러 또는 GCash 결제 가능하며, 한국 계좌이체 이용 시 직원이 카운터에서 안내 드립니다.",
+        en: "Cash in PHP/USD and GCash are accepted on-site. For Korean bank transfers, our staff will assist you at the counter.",
+        ja: "現地ペソ・米ドル現金およびGCashがご利用いただけます。韓国口座振込はカウンターでご案内いたします。",
+        zh: "前台支持比索、美元现金或 GCash 付款；如需韩国银行转账，前台员工将为您说明。"
+      }
+    },
+    {
+      q: {
+        ko: "샤워와 짐보관이 가능한가요?",
+        en: "Are showers and luggage storage available?",
+        ja: "シャワーや荷物預かりは利用できますか？",
+        zh: "可以淋浴和寄存行李吗？"
+      },
+      a: {
+        ko: "수건, 샴푸, 바디워시, 칫솔을 제공해 드립니다. 이용하실 때 인포메이션에 \"샤워\"라고 말씀해 주세요. 캐리어 짐보관도 함께 도와드립니다.",
+        en: "Yes! Towels, shampoo, body wash, and toothbrushes are provided. Simply tell our front desk \"shower\" when you'd like to use it. Luggage storage is also available.",
+        ja: "タオル・シャンプー・ボディソープ・歯ブラシをご用意しております。ご利用時は受付で「シャワー」とお伝えください。お荷物もお預かりします。",
+        zh: "提供毛巾、洗发水、沐浴露及牙刷，使用时请告知前台“Shower”。同时提供行李寄存服务。"
+      }
+    },
+    {
+      q: {
+        ko: "마사지 강도 조절이나 테라피스트 변경이 되나요?",
+        en: "Can I adjust pressure or change therapists?",
+        ja: "施術の強さ調整やセラピスト変更はできますか？",
+        zh: "可以调整力度或更换技师吗？"
+      },
+      a: {
+        ko: "마사지 중 강도 조절은 언제든 말씀해 주시면 맞춰 드리며, 테라피스트 변경이 필요하시면 편하게 요청해 주세요.",
+        en: "You can ask to adjust pressure anytime during your session, and if you'd like to change therapists, simply let us know.",
+        ja: "施術中いつでも強さを調整でき、セラピストの変更もお気軽にお申し付けください。",
+        zh: "按摩中随时可以调整力度，如需更换技师也请直接告诉我们。"
+      }
+    },
+    {
+      q: {
+        ko: "시설과 테라피스트 관리는 어떻게 되고 있나요?",
+        en: "How are the facilities and therapists managed?",
+        ja: "施設やセラピストの管理体制は？",
+        zh: "门店设施和技师管理如何？"
+      },
+      a: {
+        ko: "마사지 베드와 시설을 최고급으로 전면 리뉴얼했고, 예민한 피부를 위한 프리미엄 오일·재료를 사용합니다. 체계적인 교육을 이수한 전문 테라피스트들을 고객 만족도 기준으로 정기 평가·시상하며 관리하고 있습니다.",
+        en: "All massage beds and rooms have been newly renovated, using skin-friendly premium oils. Our trained therapists are regularly evaluated and rewarded based on guest satisfaction.",
+        ja: "全ベッド・設備をリニューアルし、お肌に優しい上質なオイルを使用しています。研修を修了したセラピストを顧客満足度で定期評価・表彰しています。",
+        zh: "按摩床及设施已全面升级翻新，使用温和亲肤的高品质精油。专业技师团队定期依据顾客满意度进行考核与表彰。"
+      }
+    },
+    {
+      q: {
+        ko: "첫 방문 할인 혜택이 있나요?",
+        en: "Do you offer a first-visit discount?",
+        ja: "初回割引はありますか？",
+        zh: "首次到店有优惠吗？"
+      },
+      a: {
+        ko: "카카오톡 공식 채널을 추가하시면 첫 방문 10% 할인 쿠폰을 받으실 수 있습니다.",
+        en: "Add our official KakaoTalk channel to receive a 10% first-visit discount coupon.",
+        ja: "公式KakaoTalkチャネルを追加すると初回10%OFFクーポンが受け取れます。",
+        zh: "关注官方 KakaoTalk 频道即可领取首次到店9折优惠券。"
+      }
+    }
+  ];
+
+  const I18N = {
+    ko: {
+      brandSub: "LG GARDEN 2F · MACTAN",
+      navMenu: "코스·가격", navReserve: "예약하기", navLocation: "오시는 길", navFaq: "자주 묻는 질문",
+      ctaBook: "예약하기",
+      heroBadge: "📍 세부 막탄 번화가 · LG가든 2층",
+      heroTitle: "막탄 중심 LG가든 2층,<br>가장 편안한 스파 휴식",
+      heroDesc: "최고급 베드와 시설을 전면 리뉴얼한 루가리 스파.<br>24시간 운영, 무료 픽드랍, 짐보관·샤워까지 한 번에 이용하세요.",
+      metaHours: "24시간 연중무휴", metaStart: "발 마사지 800₱~", metaPickup: "90분·2인 무료 픽드랍",
+      ctaBookNow: "바로 예약 신청하기", ctaSeeMenu: "코스·가격 보기",
+      p1t: "24시간 운영", p1d: "새벽 도착·심야 출국도<br>시간 걱정 없이 이용",
+      p2t: "무료 픽드랍", p2d: "90분·2인 이상 이용 시<br>막탄 내 무료 지원",
+      p3t: "한국어·영어 상담", p3d: "카카오톡·WhatsApp으로<br>간편하게 예약 조율",
+      p4t: "짐보관·샤워", p4d: "체크아웃 후 캐리어 보관<br>및 온수 샤워 완비",
+      happyText: "<strong>해피아워 · 09:00 ~ 14:00</strong><br>전 품목·전 상품 20% 할인 적용",
+      happyBadge: "20% OFF",
+      flexNotice: "<strong>픽업·드랍 시간 자유 조율 가능</strong>도착하자마자 마사지 받지 않아도 괜찮아요. 예를 들어 12시에 픽업해 LG가든에서 식사·쇼핑 후 3시에 마사지, 끝나고 저녁 먹고 7시에 드랍도 가능합니다.",
+      couponTitle: "첫 방문 10% 할인 쿠폰", couponSub: "카카오톡 채널 추가 시 발급",
+      couponBtn: "쿠폰 받기",
+      nearbyText: "<strong>LG가든 주변 편의시설</strong>메트로 마트, 망이나살(Mang Inasal), 맛집·식당, 카페, 네일샵, 기념품샵이 한 곳에 모여 있어 마사지 전후 식사·쇼핑 동선이 매우 편리합니다.",
+      menuTitle: "코스 및 가격 안내",
+      menuSub: "원하시는 코스를 누르시면 아래 예약 신청서에 자동으로 선택됩니다.",
+      tabAll: "전체", tabPop: "추천·기본", tabPrem: "프리미엄·네손",
+      priceNote: "<strong>공식 메뉴판 기준 (페소)</strong> · 가장 많이 찾으시는 합리적인 코스부터 순서대로 정리했습니다.",
+      selectHint: "탭해서 예약 폼에 담기", selectedHint: "✓ 예약 폼에 선택됨",
+      pk1Title: "공항 0.5박 입국팩", pk1Badge: "마사지 + 인당 10,000원",
+      pk1Desc: "새벽·오전 세부 공항 도착 후 바로 쉬고 싶으실 때 추천합니다. 공항 픽업, 선택한 마사지, 프라이빗 룸 휴식(취침), 신선한 생망고와 판데살 조식까지 한 번에 포함됩니다.",
+      pk1Opts: "<strong>이용 예시</strong> · 아로마 오일 90분 + 0.5박 입국팩<br><strong>조식 안내</strong> · 달콤한 생망고와 필리핀 국민 빵 판데살(Pandesal), 잼·음료 제공",
+      pk2Title: "세부 굿바이 출국팩", pk2Badge: "2가지 옵션 선택",
+      pk2Desc: "리조트 체크아웃 후 비행기 탑승 전까지 짐보관·샤워·공항 드랍을 편하게 해결하세요. 룸 휴식 여부에 따라 두 가지 중 고르실 수 있습니다.",
+      pk2Opts: "<strong>옵션 A · 룸 휴식 포함</strong> — 마사지 후 룸 휴식 + 짐보관 + 샤워 + 공항 드랍 (<strong>인당 5,000원 추가</strong>)<br><strong>옵션 B · 룸 휴식 미포함</strong> — 마사지 후 짐보관 + 샤워 + 공항 드랍 (<strong>마사지 금액 10% 할인</strong>)",
+      resTitle: "간편 예약 신청",
+      resSub: "일행마다 다른 코스를 골라도 한 번에 깔끔하게 예약 메시지를 만들 수 있습니다.",
+      lblCourse: "선택 코스 (인원별 추가 가능)",
+      btnAddCourse: "+ 다른 코스 추가",
+      courseHelper: "※ 아직 코스를 정하지 못하셨다면 \"미정 (현장 상담 후 결정)\"을 선택해 주세요.",
+      lblPack: "입국팩 · 출국팩 추가 (선택)",
+      lblDate: "방문 날짜", lblTime: "희망 시간 (현지 시각)",
+      lblGuests: "총 인원", lblName: "예약자 성함", lblPickupType: "픽업·드랍 필요 여부",
+      pkBoth: "픽업+드랍", pkOne: "편도만", pkSelf: "직접 방문",
+      pickupNote: "※ 무료 픽드랍은 90분 이상·2인 이상 이용 시 막탄 내 기준으로 지원됩니다.",
+      lblPickupTime: "픽업 시간 (현지 시각)",
+      lblPickupPlace: "픽업 장소 / 항공편 (선택)",
+      lblMemo: "요청사항 (오일·강도·아동 동반 등)",
+      btnGenerate: "예약 메시지 만들기",
+      altFormText: "구글 폼으로 바로 접수하시겠어요?",
+      altFormLink: "구글 예약폼 열기 →",
+      sumTitle: "예약 메시지가 준비됐어요",
+      btnCopy: "전체 선택하기", btnKakao: "카카오톡 열기", btnWhatsApp: "WhatsApp", btnIg: "Instagram", btnCall: "전화 걸기", btnSms: "문자",
+      copied: "전체 선택됐어요! 길게 눌러 복사한 뒤 카카오톡에 붙여 넣어 보내세요.",
+      locTitle: "오시는 길 · 문의 채널",
+      locSub: "막탄 중심 번화가 LG가든 워크 2층에 있어 찾기 쉽습니다.",
+      lblAddr: "주소", valAddrKo: "세부 막탄 LG가든 2층 (LG Garden Walk)",
+      btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>구글 지도 열기`,
+      lblHours: "영업시간", valHours: "24시간 연중무휴",
+      lblPhone: "전화 문의",
+      socialHeading: "공식 채널로 바로 문의하기", chKakao: "카카오톡 채널",
+      faqTitle: "자주 묻는 질문",
+      ownerNote: "<strong>이 초안에서 더 손볼 부분이 있나요?</strong> 망고 조식 사진 추가나 문구 수정 등 편하게 말씀해 주세요.",
+      btnEdit: "수정 요청하기", ctaKakaoShort: "카톡 문의",
+      errDate: "방문 날짜를 선택해 주세요.", errName: "예약자 성함을 입력해 주세요.",
+      namePlaceholder: "예: 김혜윤",
+      pickupPlaceholder: "예: 세부 막탄 공항 / 제이파크 리조트 로비",
+      memoPlaceholder: "예: 라벤더 오일 희망, 캐리어 2개 보관 필요"
+    },
+    en: {
+      brandSub: "LG GARDEN 2F · MACTAN",
+      navMenu: "Menu", navReserve: "Book", navLocation: "Location", navFaq: "FAQ",
+      ctaBook: "Book Now",
+      heroBadge: "📍 Prime Location · 2F LG Garden Walk, Mactan",
+      heroTitle: "Renewed Sanctuary at<br>LG Garden Walk, Mactan",
+      heroDesc: "Newly upgraded beds, premium oils, 24-hour service, luggage storage & hot showers in the heart of Mactan.",
+      metaHours: "Open 24/7", metaStart: "From ₱800", metaPickup: "Free Pick-up (90m · 2+)",
+      ctaBookNow: "Request a Booking", ctaSeeMenu: "View Menu & Rates",
+      p1t: "Open 24/7", p1d: "Flexible for late landings<br>& early departures",
+      p2t: "Free Pick-up", p2d: "90+ min · 2+ guests<br>within Mactan",
+      p3t: "Korean & English", p3d: "Easy booking via<br>KakaoTalk & WhatsApp",
+      p4t: "Storage & Shower", p4d: "Luggage keeping &<br>private hot showers",
+      happyText: "<strong>Happy Hour · 09:00 – 14:00</strong><br>20% off all treatments &amp; courses",
+      happyBadge: "20% OFF",
+      flexNotice: "<strong>Flexible Pick-up & Drop-off Times</strong>You don't have to start your massage right on arrival. For example: pick-up at 12 PM → dining & shopping at LG Garden → massage at 3 PM → dinner → drop-off at 7 PM.",
+      couponTitle: "10% First-Visit Coupon", couponSub: "Available on KakaoTalk Channel",
+      couponBtn: "Get Coupon",
+      nearbyText: "<strong>Everything at LG Garden Walk</strong>Metro Supermarket, Mang Inasal, restaurants, cafés, nail salons & souvenir shops are all in one place — ideal before or after your massage.",
+      menuTitle: "Treatments & Rates",
+      menuSub: "Tap any treatment below to auto-fill it into the booking request form.",
+      tabAll: "All", tabPop: "Popular & Essential", tabPrem: "Premium & 4-Hand",
+      priceNote: "<strong>Official Menu Rates (PHP)</strong> · Ordered from our most popular daily care courses.",
+      selectHint: "Tap to select", selectedHint: "✓ Selected for booking",
+      pk1Title: "Airport Arrival Pack (0.5 Night)", pk1Badge: "Massage + KRW 10,000/pp",
+      pk1Desc: "Ideal for early/late arrivals. Includes airport pick-up, chosen massage, private room rest, and fresh mango breakfast.",
+      pk1Opts: "<strong>Example</strong> · Aroma Oil 90m + Arrival Pack<br><strong>Breakfast</strong> · Fresh ripe mango, Filipino Pandesal bread, jam & drink",
+      pk2Title: "Goodbye Departure Pack", pk2Badge: "2 Options",
+      pk2Desc: "After checkout, enjoy luggage storage, hot shower & airport drop-off with or without room rest.",
+      pk2Opts: "<strong>Option A · With Room Rest</strong> — +KRW 5,000/person<br><strong>Option B · Without Room Rest</strong> — 10% off massage",
+      resTitle: "Quick Booking Request",
+      resSub: "Booking for guests choosing different massages? Add multiple courses easily below.",
+      lblCourse: "Treatments (Add per guest)",
+      btnAddCourse: "+ Add another treatment",
+      courseHelper: "※ Not sure yet? Select \"Undecided (Decide at spa)\".",
+      lblPack: "Arrival / Departure Pack (optional)",
+      lblDate: "Preferred Date", lblTime: "Preferred Time (PHT)",
+      lblGuests: "Total Guests", lblName: "Guest Name", lblPickupType: "Pick-up / Drop-off",
+      pkBoth: "Round-trip", pkOne: "One-way", pkSelf: "Self-visit",
+      pickupNote: "※ Free Mactan pick-up & drop-off applies to 90+ min treatments for 2+ guests.",
+      lblPickupTime: "Pick-up Time (PHT)",
+      lblPickupPlace: "Pick-up Location / Flight (optional)",
+      lblMemo: "Notes (oil, pressure, kids, luggage)",
+      btnGenerate: "Create Booking Message",
+      altFormText: "Prefer submitting directly via Google Form?",
+      altFormLink: "Open Google Form →",
+      sumTitle: "Your booking message is ready",
+      btnCopy: "Select All", btnKakao: "KakaoTalk", btnWhatsApp: "WhatsApp", btnIg: "Instagram", btnCall: "Call", btnSms: "SMS",
+      copied: "Selected! Press and hold to copy, then paste into WhatsApp or Instagram DM.",
+      locTitle: "Location & Contact",
+      locSub: "Easy to find on the 2nd floor of LG Garden Walk, central Mactan.",
+      lblAddr: "Address", valAddrKo: "2nd Floor, LG Garden Walk, Mactan, Cebu",
+      btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Open Google Maps`,
+      lblHours: "Hours", valHours: "Open 24 hours daily",
+      lblPhone: "Phone",
+      socialHeading: "Contact via Official Channels", chKakao: "KakaoTalk",
+      faqTitle: "Frequently Asked Questions",
+      ownerNote: "<strong>Want to adjust anything?</strong> Let me know anytime.",
+      btnEdit: "Request Edits", ctaKakaoShort: "KakaoTalk",
+      errDate: "Please choose a date.", errName: "Please enter your name.",
+      namePlaceholder: "e.g. Hyeyun Kim",
+      pickupPlaceholder: "e.g. Mactan Airport / Jpark Resort Lobby",
+      memoPlaceholder: "e.g. Lavender oil, 2 suitcases"
+    },
+    ja: {
+      brandSub: "LG GARDEN 2F · MACTAN",
+      navMenu: "メニュー", navReserve: "予約", navLocation: "アクセス", navFaq: "FAQ",
+      ctaBook: "予約する",
+      heroBadge: "📍 マクタン中心の繁華街 · LGガーデン2階",
+      heroTitle: "マクタン中心 LGガーデン2階、<br>生まれ変わった上質なスパ",
+      heroDesc: "ベッド・設備を全面リニューアル。24時間営業、無料送迎、荷物預かり・温水シャワー完備。",
+      metaHours: "24時間 年中無休", metaStart: "フット ₱800〜", metaPickup: "90分・2名無料送迎",
+      ctaBookNow: "今すぐ予約リクエスト", ctaSeeMenu: "メニュー・料金を見る",
+      p1t: "24時間営業", p1d: "深夜到着・早朝出発も<br>時間を気にせず利用",
+      p2t: "無料送迎", p2d: "90分以上・2名様以上で<br>マクタン島内無料",
+      p3t: "韓国語・英語対応", p3d: "KakaoTalk・WhatsAppで<br>スムーズに予約相談",
+      p4t: "荷物預かり・シャワー", p4d: "チェックアウト後の保管<br>＆温水シャワー完備",
+      happyText: "<strong>ハッピーアワー · 09:00〜14:00</strong><br>全メニュー・全コース 20%OFF",
+      happyBadge: "20% OFF",
+      flexNotice: "<strong>送迎時間は自由に調整可能</strong>到着直後に施術を受ける必要はありません。例：12時お迎え → LGガーデンで食事・買い物 → 15時マッサージ → 夕食 → 19時お送りも可能です。",
+      couponTitle: "初回10%OFFクーポン", couponSub: "KakaoTalkチャネル追加で配布中",
+      couponBtn: "クーポン取得",
+      nearbyText: "<strong>LGガーデン周辺の便利施設</strong>メトロマート、マンイナサル、人気レストラン、カフェ、ネイルサロン、お土産店が揃っており、施術前後の移動がとても快適です。",
+      menuTitle: "メニュー・料金案内",
+      menuSub: "ご希望のコースをタップすると下の予約フォームに自動入力されます。",
+      tabAll: "すべて", tabPop: "人気・基本", tabPrem: "プレミアム・4ハンド",
+      priceNote: "<strong>公式メニュー料金 (ペソ)</strong> · 人気の基本コースから順にご案内しています。",
+      selectHint: "タップして予約フォームへ", selectedHint: "✓ 予約フォームに選択済み",
+      pk1Title: "空港 0.5泊 到着パック", pk1Badge: "施術 + 10,000ウォン/名",
+      pk1Desc: "深夜・早朝到着におすすめ。空港送迎、マッサージ、個室休憩、フレッシュマンゴー朝食付き。",
+      pk1Opts: "<strong>例</strong> · アロマ90分＋到着パック<br><strong>朝食</strong> · 完熟マンゴーとフィリピンの国民パン「パンデサル」、ジャム＆ドリンク",
+      pk2Title: "グッバイ 出発パック", pk2Badge: "2つのオプション",
+      pk2Desc: "チェックアウト後の荷物預かり・シャワー・空港送迎をまとめて手配します。",
+      pk2Opts: "<strong>A・休憩あり</strong> — ＋5,000ウォン/名<br><strong>B・休憩なし</strong> — マッサージ料金10%OFF",
+      resTitle: "かんたん予約リクエスト",
+      resSub: "皆様が異なるコースを選んでも、まとめて予約メッセージを作成できます。",
+      lblCourse: "希望コース (コース追加可)",
+      btnAddCourse: "+ 他のコースを追加",
+      courseHelper: "※ 未定の場合は「未定 (来店後に相談)」をお選びください。",
+      lblPack: "到着・出発パック追加 (任意)",
+      lblDate: "来店日", lblTime: "希望時間 (現地時間)",
+      lblGuests: "合計人数", lblName: "お名前", lblPickupType: "送迎の希望",
+      pkBoth: "往復送迎", pkOne: "片道のみ", pkSelf: "直接来店",
+      pickupNote: "※ 無料送迎は90分以上・2名様以上でマクタン島内対象です。",
+      lblPickupTime: "お迎え時間 (現地時間)",
+      lblPickupPlace: "お迎え場所・便名 (任意)",
+      lblMemo: "ご要望 (オイル・強さ・荷物など)",
+      btnGenerate: "予約メッセージを作成",
+      altFormText: "Googleフォームから直接送信しますか？",
+      altFormLink: "Googleフォームを開く →",
+      sumTitle: "予約メッセージができました",
+      btnCopy: "すべて選択", btnKakao: "KakaoTalk", btnWhatsApp: "WhatsApp", btnIg: "Instagram", btnCall: "電話", btnSms: "SMS",
+      copied: "選択されました！長押しでコピーし、WhatsAppやDMでお送りください。",
+      locTitle: "アクセス・お問い合わせ",
+      locSub: "マクタン中心のLGガーデンウォーク2階でアクセス抜群です。",
+      lblAddr: "住所", valAddrKo: "セブ マクタン LGガーデン2階 (LG Garden Walk)",
+      btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Googleマップを開く`,
+      lblHours: "営業時間", valHours: "24時間 年中無休",
+      lblPhone: "お電話",
+      socialHeading: "公式チャネルで問い合わせる", chKakao: "KakaoTalk",
+      faqTitle: "よくある質問",
+      ownerNote: "<strong>修正したい箇所はありますか？</strong> いつでもお知らせください。",
+      btnEdit: "修正をリクエスト", ctaKakaoShort: "カカオ相談",
+      errDate: "来店日を選択してください。", errName: "お名前を入力してください。",
+      namePlaceholder: "例: Taro Yamada",
+      pickupPlaceholder: "例: マクタン空港 / ホテルロビー",
+      memoPlaceholder: "例: ラベンダーオイル希望、スーツケース2個"
+    },
+    zh: {
+      brandSub: "LG GARDEN 2F · MACTAN",
+      navMenu: "项目价目", navReserve: "立即预约", navLocation: "地址交通", navFaq: "常见问题",
+      ctaBook: "预约",
+      heroBadge: "📍 麦克坦核心商圈 · LG花园2楼",
+      heroTitle: "麦克坦中心 LG花园2楼，<br>焕新升级的舒适水疗",
+      heroDesc: "全新升级按摩床与设施。24小时营业，提供免费接送、行李寄存与热水淋浴。",
+      metaHours: "24小时全年无休", metaStart: "足疗 ₱800起", metaPickup: "90分·2人免费接送",
+      ctaBookNow: "立即提交预约申请", ctaSeeMenu: "查看项目与价格",
+      p1t: "24小时营业", p1d: "凌晨抵达或深夜离境<br>都能随时轻松安排",
+      p2t: "免费接送", p2d: "90分钟以上·2位及以上<br>麦克坦岛内免费",
+      p3t: "韩语·英语沟通", p3d: "支持 KakaoTalk 与<br>WhatsApp 快速预约",
+      p4t: "行李寄存·淋浴", p4d: "退房后可寄存行李<br>并使用热水淋浴",
+      happyText: "<strong>欢乐时光 · 09:00 – 14:00</strong><br>全场所有项目均享8折优惠",
+      happyBadge: "8折优惠",
+      flexNotice: "<strong>接送时间可灵活安排</strong>无需抵达后立即按摩。例如：12点接机 → 在LG花园用餐购物 → 15点按摩 → 晚餐 → 19点送回酒店或机场均可。",
+      couponTitle: "首次到店9折券", couponSub: "关注 KakaoTalk 频道即可领取",
+      couponBtn: "领取优惠券",
+      nearbyText: "<strong>LG花园周边配套齐全</strong>Metro超市、Mang Inasal、餐厅、咖啡馆、美甲店及伴手礼店均在同一商圈，按摩前后行程十分方便。",
+      menuTitle: "项目与价格",
+      menuSub: "点击任意项目即可自动填入下方预约表单。",
+      tabAll: "全部", tabPop: "热门·基础", tabPrem: "尊享·四手",
+      priceNote: "<strong>官方价目表 (比索)</strong> · 按热门与实惠项目顺序排列。",
+      selectHint: "点击加入预约表单", selectedHint: "✓ 已选入预约表单",
+      pk1Title: "机场 0.5晚 入境套餐", pk1Badge: "按摩 + 10,000韩元/人",
+      pk1Desc: "适合凌晨或清晨抵达宿务的客人。含机场接机、所选按摩、独立房间休息及新鲜芒果早餐。",
+      pk1Opts: "<strong>示例</strong> · 香薰90分钟 + 入境套餐<br><strong>早餐</strong> · 新鲜芒果、菲律宾国民面包 Pandesal、果酱与饮品",
+      pk2Title: "宿务离境 告别套餐", pk2Badge: "2种方案可选",
+      pk2Desc: "退房后至登机前轻松安排行李寄存、淋浴及送机服务。",
+      pk2Opts: "<strong>方案 A · 含房间休息</strong> — 每人加收 5,000韩元<br><strong>方案 B · 不含休息</strong> — 按摩费用享9折优惠",
+      resTitle: "便捷预约申请",
+      resSub: "同行客人即使选择不同项目，也能一次生成整齐的预约消息。",
+      lblCourse: "选择项目 (可添加多项)",
+      btnAddCourse: "+ 添加其他项目",
+      courseHelper: "※ 暂未决定可选择「未定 (到店咨询后决定)」。",
+      lblPack: "接送机套餐加购 (选填)",
+      lblDate: "到店日期", lblTime: "希望时间 (当地时间)",
+      lblGuests: "总人数", lblName: "预约姓名", lblPickupType: "是否需要接送",
+      pkBoth: "往返接送", pkOne: "仅单程", pkSelf: "自行前往",
+      pickupNote: "※ 免费接送适用于90分钟以上且2位及以上客人的麦克坦岛内接送。",
+      lblPickupTime: "接送时间 (当地时间)",
+      lblPickupPlace: "接送地点 / 航班号 (选填)",
+      lblMemo: "备注 (精油、力度、行李等)",
+      btnGenerate: "生成预约消息",
+      altFormText: "想直接通过 Google 表单提交吗？",
+      altFormLink: "打开 Google 表单 →",
+      sumTitle: "预约消息已准备好",
+      btnCopy: "全选文字", btnKakao: "KakaoTalk", btnWhatsApp: "WhatsApp", btnIg: "Instagram", btnCall: "致电", btnSms: "短信",
+      copied: "已全选！长按复制后粘贴到 WhatsApp 或私信发送即可。",
+      locTitle: "地址与联系方式",
+      locSub: "位于麦克坦核心商圈 LG Garden Walk 2楼，位置优越。",
+      lblAddr: "地址", valAddrKo: "宿务麦克坦 LG花园2楼 (LG Garden Walk)",
+      btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>打开 Google 地图`,
+      lblHours: "营业时间", valHours: "24小时全年无休",
+      lblPhone: "电话咨询",
+      socialHeading: "通过官方渠道联系", chKakao: "KakaoTalk",
+      faqTitle: "常见问题",
+      ownerNote: "<strong>需要继续调整吗？</strong> 欢迎随时提出修改意见。",
+      btnEdit: "提出修改", ctaKakaoShort: "咨询",
+      errDate: "请选择到店日期。", errName: "请输入预约姓名。",
+      namePlaceholder: "例：Wang Wei",
+      pickupPlaceholder: "例：麦克坦机场 / 酒店大堂",
+      memoPlaceholder: "例：希望薰衣草精油，2件行李"
+    }
+  };
+
+  let state = {
+    lang: sessionStorage.getItem("lugari_lang") || "ko",
+    filter: "all",
+    items: [{ courseId: "combo100", qty: 1 }],
+    packId: "none",
+    guests: parseInt(sessionStorage.getItem("lugari_guests") || "2", 10),
+    pickupType: sessionStorage.getItem("lugari_pickup") || "pickup"
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  function durLabel(d) {
+    const n = d.replace("m", "");
+    if (state.lang === "ko") return `${n}분`;
+    if (state.lang === "ja") return `${n}分`;
+    if (state.lang === "zh") return `${n}分钟`;
+    return `${n} min`;
+  }
+
+  function courseOptionText(c) {
+    const first = c.prices[0];
+    return `${c.name[state.lang]} · ₱${first.p}~`;
+  }
+
+  function unitSuffix(n) {
+    if (state.lang === "ko") return `${n}명`;
+    if (state.lang === "ja") return `${n}名`;
+    if (state.lang === "zh") return `${n}位`;
+    return `${n}`;
+  }
+
+  function renderCourseRows() {
+    const wrap = $("#courseRows");
+    const multi = state.items.length > 1;
+    wrap.innerHTML = state.items.map((item, idx) => {
+      const opts = [
+        `<option value="undecided" ${item.courseId === "undecided" ? "selected" : ""}>${UNDECIDED_LABEL[state.lang]}</option>`,
+        ...COURSES.map((c) => `<option value="${c.id}" ${item.courseId === c.id ? "selected" : ""}>${courseOptionText(c)}</option>`)
+      ].join("");
+      const qtyOpts = [1,2,3,4,5,6].map((n) => `<option value="${n}" ${item.qty === n ? "selected" : ""}>${unitSuffix(n)}</option>`).join("");
+      return `
+        <div class="course-row ${multi ? "" : "single"}" data-idx="${idx}">
+          <select class="course-select">${opts}</select>
+          ${multi ? `<select class="qty-select">${qtyOpts}</select>` : ""}
+          ${multi ? `<button type="button" class="remove-row-btn" aria-label="Remove">×</button>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll(".course-row").forEach((row) => {
+      const idx = parseInt(row.dataset.idx, 10);
+      row.querySelector(".course-select").addEventListener("change", (e) => {
+        state.items[idx].courseId = e.target.value;
+        renderMenu();
+      });
+      const qs = row.querySelector(".qty-select");
+      if (qs) {
+        qs.addEventListener("change", (e) => {
+          state.items[idx].qty = parseInt(e.target.value, 10);
+        });
+      }
+      const rm = row.querySelector(".remove-row-btn");
+      if (rm) {
+        rm.addEventListener("click", () => {
+          state.items.splice(idx, 1);
+          renderCourseRows();
+          renderMenu();
+        });
+      }
+    });
+  }
+
+  function renderPackSelect() {
+    $("#fPack").innerHTML = PACK_OPTIONS.map((p) =>
+      `<option value="${p.id}" ${p.id === state.packId ? "selected" : ""}>${p[state.lang]}</option>`
+    ).join("");
+  }
+
+  function applyLang() {
+    const dict = I18N[state.lang] || I18N.ko;
+    document.documentElement.lang = state.lang;
+    document.body.classList.toggle("lang-global", state.lang !== "ko");
+    $$("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $$("[data-i18n-html]").forEach((el) => {
+      const k = el.dataset.i18nHtml;
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+    $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+    $("#fName").placeholder = dict.namePlaceholder;
+    $("#fPickup").placeholder = dict.pickupPlaceholder;
+    $("#fMemo").placeholder = dict.memoPlaceholder;
+    updateGuestLabel();
+    renderCourseRows();
+    renderPackSelect();
+    renderMenu();
+    renderFaq();
+  }
+
+  function updateGuestLabel() {
+    if (state.lang === "ko") $("#guestCount").textContent = `${state.guests}명`;
+    else if (state.lang === "ja") $("#guestCount").textContent = `${state.guests}名`;
+    else if (state.lang === "zh") $("#guestCount").textContent = `${state.guests}位`;
+    else $("#guestCount").textContent = `${state.guests} guest${state.guests > 1 ? "s" : ""}`;
+  }
+
+  function renderTimes() {
+    const opts = [];
+    for (let h = 0; h < 24; h++) {
+      for (const m of ["00", "30"]) {
+        const val = `${String(h).padStart(2, "0")}:${m}`;
+        opts.push(`<option value="${val}" ${val === "19:00" ? "selected" : ""}>${val}</option>`);
+      }
+    }
+    $("#fTime").innerHTML = opts.join("");
+    $("#fPickupTime").innerHTML = opts.map((o) => o.replace(' selected', '')).join("");
+    $("#fPickupTime").value = "18:30";
+  }
+
+  function renderMenu() {
+    const dict = I18N[state.lang];
+    const selectedIds = new Set(state.items.map((i) => i.courseId));
+    const list = COURSES.filter((c) => state.filter === "all" || c.cat === state.filter);
+    $("#menuGrid").innerHTML = list.map((c) => {
+      const isSel = selectedIds.has(c.id);
+      const chips = c.prices.map((pr) =>
+        `<span class="price-chip">${durLabel(pr.dur)} <b>₱${pr.p}</b></span>`
+      ).join("");
+      return `
+        <button type="button" class="menu-card ${isSel ? "selected" : ""}" data-id="${c.id}">
+          <div class="menu-card-top">
+            <h3 class="menu-name">${c.name[state.lang]}</h3>
+            ${c.tag ? `<span class="menu-tag">${c.tag[state.lang]}</span>` : ""}
+          </div>
+          <p class="menu-desc">${c.desc[state.lang]}</p>
+          <div class="price-chips">${chips}</div>
+          <span class="menu-select-hint">${isSel ? dict.selectedHint : dict.selectHint}</span>
+        </button>
+      `;
+    }).join("");
+
+    $$("#menuGrid .menu-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        state.items[0].courseId = card.dataset.id;
+        renderMenu();
+        renderCourseRows();
+        $("#reserve").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderFaq() {
+    $("#faqList").innerHTML = FAQS.map((f, idx) => `
+      <div class="faq-item ${idx === 0 ? "open" : ""}">
+        <button type="button" class="faq-q">
+          <span>${f.q[state.lang]}</span>
+          <span>+</span>
+        </button>
+        <div class="faq-a">${f.a[state.lang]}</div>
+      </div>
+    `).join("");
+
+    $$("#faqList .faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+  }
+
+  function initDefaults() {
+    const tomorrow = new Date(Date.now() + 86400000);
+    const yyyy = tomorrow.getFullYear();
+    const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+    const dd = String(tomorrow.getDate()).padStart(2, "0");
+    $("#fDate").value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  $$(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      sessionStorage.setItem("lugari_lang", state.lang);
+      applyLang();
+    });
+  });
+
+  $$(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.filter = tab.dataset.filter;
+      $$(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+      renderMenu();
+    });
+  });
+
+  $("#addCourseBtn").addEventListener("click", () => {
+    state.items.push({ courseId: "aroma", qty: 1 });
+    renderCourseRows();
+    renderMenu();
+  });
+
+  $("#fPack").addEventListener("change", (e) => {
+    state.packId = e.target.value;
+  });
+
+  $("#guestMinus").addEventListener("click", () => {
+    state.guests = Math.max(1, state.guests - 1);
+    sessionStorage.setItem("lugari_guests", String(state.guests));
+    updateGuestLabel();
+  });
+  $("#guestPlus").addEventListener("click", () => {
+    state.guests = Math.min(12, state.guests + 1);
+    sessionStorage.setItem("lugari_guests", String(state.guests));
+    updateGuestLabel();
+  });
+
+  function syncPickupFields() {
+    const isSelf = state.pickupType === "self";
+    const isRound = state.pickupType === "pickup";
+    $("#pickupTimeWrap").style.display = isRound ? "flex" : "none";
+    $("#pickupPlaceWrap").style.display = isSelf ? "none" : "flex";
+    $("#pickupPlaceWrap").classList.toggle("full", !isRound);
+  }
+
+  $$("#pickupRadios .radio-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.pickupType = btn.dataset.val;
+      sessionStorage.setItem("lugari_pickup", state.pickupType);
+      $$("#pickupRadios .radio-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      syncPickupFields();
+    });
+  });
+
+  $("#bookingForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const dict = I18N[state.lang];
+    const date = $("#fDate").value.trim();
+    const time = $("#fTime").value;
+    const name = $("#fName").value.trim();
+    const place = $("#fPickup").value.trim();
+    const pickupTime = $("#fPickupTime").value;
+    const memo = $("#fMemo").value.trim();
+
+    if (!date) { $("#formError").textContent = dict.errDate; return; }
+    if (!name) { $("#formError").textContent = dict.errName; $("#fName").focus(); return; }
+    $("#formError").textContent = "";
+
+    const courseListText = state.items.map((item) => {
+      const cname = item.courseId === "undecided"
+        ? UNDECIDED_LABEL[state.lang]
+        : (COURSES.find((c) => c.id === item.courseId) || COURSES[0]).name[state.lang];
+      return state.items.length > 1 ? `${cname} (${unitSuffix(item.qty)})` : cname;
+    }).join(", ");
+
+    const packObj = PACK_OPTIONS.find((p) => p.id === state.packId);
+    const packLine = state.packId !== "none" && packObj ? packObj[state.lang] : "";
+    const pkLabel = state.pickupType === "pickup" ? dict.pkBoth : state.pickupType === "oneway" ? dict.pkOne : dict.pkSelf;
+    const pkDetail = state.pickupType === "pickup"
+      ? ` (${pickupTime}${place ? ` · ${place}` : ""})`
+      : state.pickupType === "oneway" && place
+        ? ` (${place})`
+        : "";
+
+    let msg;
+    if (state.lang === "ko") {
+      msg = `[루가리 스파 예약 문의]\n• 코스: ${courseListText}${packLine ? `\n• 패키지: ${packLine}` : ""}\n• 일시: ${date} ${time} (현지 시각)\n• 인원: ${state.guests}명\n• 예약자: ${name}\n• 픽드랍: ${pkLabel}${pkDetail}${memo ? `\n• 요청사항: ${memo}` : ""}`;
+    } else if (state.lang === "ja") {
+      msg = `[ルガリスパ 予約リクエスト]\n• コース: ${courseListText}${packLine ? `\n• パック: ${packLine}` : ""}\n• 日時: ${date} ${time} (現地時間)\n• 人数: ${state.guests}名\n• お名前: ${name}\n• 送迎: ${pkLabel}${pkDetail}${memo ? `\n• ご要望: ${memo}` : ""}`;
+    } else if (state.lang === "zh") {
+      msg = `[Lugari Spa 预约申请]\n• 项目: ${courseListText}${packLine ? `\n• 套餐: ${packLine}` : ""}\n• 时间: ${date} ${time} (当地时间)\n• 人数: ${state.guests}位\n• 姓名: ${name}\n• 接送: ${pkLabel}${pkDetail}${memo ? `\n• 备注: ${memo}` : ""}`;
+    } else {
+      msg = `[Lugari Spa Booking Request]\n• Treatment: ${courseListText}${packLine ? `\n• Pack: ${packLine}` : ""}\n• Date & Time: ${date} ${time} (PHT)\n• Guests: ${state.guests}\n• Name: ${name}\n• Transfer: ${pkLabel}${pkDetail}${memo ? `\n• Notes: ${memo}` : ""}`;
+    }
+
+    $("#summaryText").textContent = msg;
+    $("#summaryPanel").classList.add("visible");
+    $("#copyFeedback").textContent = "";
+    $("#summaryPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  $("#btnCopy").addEventListener("click", () => {
+    const el = $("#summaryText");
+    const dict = I18N[state.lang];
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    $("#copyFeedback").textContent = dict.copied;
+  });
+
+  renderTimes();
+  initDefaults();
+  syncPickupFields();
+  applyLang();
+</script>
+</body>
+</html>
