@@ -589,7 +589,8 @@
   .pack-opts strong { color: var(--gold-soft); }
   .pack-img {
     width: 100%;
-    height: 190px;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 10px;
     border: 1px solid var(--gold-line);
@@ -650,6 +651,7 @@
     -webkit-appearance: none;
     appearance: none;
   }
+  .field input[type="time"] { color-scheme: dark; }
   .field input[type="date"] {
     min-height: 48px;
     line-height: 22px;
@@ -1193,12 +1195,12 @@
             <h3 class="pack-title" data-i18n="pk1Title">공항 0.5박 입국팩</h3>
             <span class="pack-badge" data-i18n="pk1Badge">마사지 + 인당 10,000원</span>
           </div>
-          <img class="pack-img" src="breakfast.jpg" alt="Fresh mango and pandesal breakfast at Lugari Spa" />
           <p class="pack-desc" data-i18n="pk1Desc">새벽·오전 세부 공항 도착 후 바로 쉬고 싶으실 때 추천합니다. 공항 픽업, 선택한 마사지, 프라이빗 룸 휴식(취침), 신선한 생망고와 판데살 조식까지 한 번에 포함됩니다.</p>
           <div class="pack-opts" data-i18n-html="pk1Opts">
             <strong>이용 예시</strong> · 아로마 오일 90분 + 0.5박 입국팩<br>
             <strong>조식 안내</strong> · 달콤한 생망고와 필리핀 국민 빵 판데살(Pandesal), 잼·음료 제공
           </div>
+          <img class="pack-img" src="breakfast.jpg" alt="Fresh mango and pandesal breakfast at Lugari Spa" loading="lazy" />
         </div>
         <div class="pack-card">
           <div class="pack-head">
@@ -1264,10 +1266,10 @@
             </div>
             <div class="field" id="pickupTimeWrap">
               <label for="fPickupTime" data-i18n="lblPickupTime">픽업 시간 (현지 시각)</label>
-              <select id="fPickupTime"></select>
+              <input id="fPickupTime" type="time" step="60" />
             </div>
             <div class="field" id="pickupPlaceWrap">
-              <label for="fPickup" data-i18n="lblPickupPlace">픽업 장소 / 항공편 (선택)</label>
+              <label for="fPickup" data-i18n="lblPickupPlace">픽업 장소 / 항공편</label>
               <input id="fPickup" type="text" placeholder="예: 세부 막탄 공항 / 제이파크 리조트 로비" />
             </div>
             <div class="field full">
@@ -1316,8 +1318,8 @@
           <div class="info-row">
             <span class="info-label" data-i18n="lblAddr">주소</span>
             <span class="info-val" data-i18n="valAddrKo">세부 막탄 LG가든 2층 (LG Garden Walk)</span>
-            <span class="info-val-sub">LG Garden 2nd floor, M.L. Quezon National Highway, Mactan, Lapu-Lapu, 6015 Cebu</span>
-            <iframe class="map-embed" src="https://maps.google.com/maps?q=10.307311,124.009667&amp;z=13&amp;output=embed" title="Cebu Lugari Beauty & Spa and Mactan Airport area map" loading="lazy"></iframe>
+            <span class="info-val-sub">2nd Floor, LG Garden Walk, M.L. Quezon National Highway, Mactan, Lapu-Lapu City, 6015 Cebu, Philippines</span>
+            <iframe class="map-embed" src="https://maps.google.com/maps?q=Cebu%20Lugari%20Beauty%20%26%20Spa%2C%20LG%20Garden%20Walk%2C%20Mactan&amp;z=16&amp;output=embed" title="Google Map of Cebu Lugari Beauty & Spa at LG Garden Walk" loading="lazy"></iframe>
             <div class="map-btn-wrap">
               <a class="map-btn-inline" href="https://maps.google.com/?q=Cebu+Lugari+Beauty+%26+Spa" data-i18n-html="btnMap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1339,9 +1341,9 @@
           </div>
         </div>
 
-        <p class="social-heading" data-i18n="socialHeading">공식 채널로 바로 문의하기</p>
+        <p class="social-heading" data-i18n="socialHeading">문의하기</p>
         <div class="social-grid">
-          <a class="social-tile" href="https://pf.kakao.com/_xiNwbX">
+          <a class="social-tile ch-ko" href="https://pf.kakao.com/_xiNwbX">
             <span class="social-icon ic-kakao" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.36 4.72 6.76-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.16-.11 2.6-1.76 3.66-2.48.67.1 1.37.15 2.07.15 5.52 0 10-3.58 10-7.92S17.52 3 12 3z"/></svg>
             </span>
@@ -1364,6 +1366,10 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
             </span>
             <span>Facebook</span>
+          </a>
+          <a class="social-tile ch-global" href="tel:+639952839211">
+            <span class="social-icon" style="background:var(--gold);color:var(--bg);" aria-hidden="true">☎</span>
+            <span data-i18n="btnCall">Call</span>
           </a>
         </div>
       </div>
@@ -1771,7 +1777,7 @@
       pkBoth: "픽업+드랍", pkOne: "편도만", pkSelf: "직접 방문",
       pickupNote: "※ 무료 픽드랍은 90분 이상·2인 이상 이용 시 막탄 내 기준으로 지원됩니다.",
       lblPickupTime: "픽업 시간 (현지 시각)",
-      lblPickupPlace: "픽업 장소 / 항공편 (선택)",
+      lblPickupPlace: "픽업 장소 / 항공편", lblOneWayPlace: "편도 장소 (픽업 또는 드랍)", errPickupTime: "픽업 시간을 입력해 주세요.", errPickupPlace: "픽업 또는 드랍 장소를 입력해 주세요.",
       lblMemo: "요청사항 (오일·강도·아동 동반 등)",
       btnGenerate: "예약 메시지 만들기",
       altFormText: "구글 폼으로 바로 접수하시겠어요?",
@@ -1785,7 +1791,7 @@
       btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>구글 지도 열기`,
       lblHours: "영업시간", valHours: "24시간 연중무휴",
       lblPhone: "전화 문의",
-      socialHeading: "공식 채널로 바로 문의하기", chKakao: "카카오톡 채널",
+      socialHeading: "문의하기", chKakao: "카카오톡 채널",
       faqTitle: "자주 묻는 질문",
       ownerNote: "<strong>이 초안에서 더 손볼 부분이 있나요?</strong> 망고 조식 사진 추가나 문구 수정 등 편하게 말씀해 주세요.",
       btnEdit: "수정 요청하기", ctaKakaoShort: "카톡 문의",
@@ -1835,7 +1841,7 @@
       pkBoth: "Round-trip", pkOne: "One-way", pkSelf: "Self-visit",
       pickupNote: "※ Free Mactan pick-up & drop-off applies to 90+ min treatments for 2+ guests.",
       lblPickupTime: "Pick-up Time (PHT)",
-      lblPickupPlace: "Pick-up Location / Flight (optional)",
+      lblPickupPlace: "Pick-up Location / Flight", lblOneWayPlace: "One-way Location (Pick-up or Drop-off)", errPickupTime: "Please enter your pick-up time.", errPickupPlace: "Please enter the pick-up or drop-off location." ,
       lblMemo: "Notes (oil, pressure, kids, luggage)",
       btnGenerate: "Create Booking Message",
       altFormText: "Prefer submitting directly via Google Form?",
@@ -1849,7 +1855,7 @@
       btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Open Google Maps`,
       lblHours: "Hours", valHours: "Open 24 hours daily",
       lblPhone: "Phone",
-      socialHeading: "Contact via Official Channels", chKakao: "KakaoTalk",
+      socialHeading: "Contact us", chKakao: "KakaoTalk",
       faqTitle: "Frequently Asked Questions",
       ownerNote: "<strong>Want to adjust anything?</strong> Let me know anytime.",
       btnEdit: "Request Edits", ctaKakaoShort: "KakaoTalk",
@@ -1899,7 +1905,7 @@
       pkBoth: "往復送迎", pkOne: "片道のみ", pkSelf: "直接来店",
       pickupNote: "※ 無料送迎は90分以上・2名様以上でマクタン島内対象です。",
       lblPickupTime: "お迎え時間 (現地時間)",
-      lblPickupPlace: "お迎え場所・便名 (任意)",
+      lblPickupPlace: "お迎え場所・便名", lblOneWayPlace: "片道の場所（お迎え・お送り）", errPickupTime: "お迎え時間をご入力ください。", errPickupPlace: "送迎場所をご入力ください。",
       lblMemo: "ご要望 (オイル・強さ・荷物など)",
       btnGenerate: "予約メッセージを作成",
       altFormText: "Googleフォームから直接送信しますか？",
@@ -1913,7 +1919,7 @@
       btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Googleマップを開く`,
       lblHours: "営業時間", valHours: "24時間 年中無休",
       lblPhone: "お電話",
-      socialHeading: "公式チャネルで問い合わせる", chKakao: "KakaoTalk",
+      socialHeading: "お問い合わせ", chKakao: "KakaoTalk",
       faqTitle: "よくある質問",
       ownerNote: "<strong>修正したい箇所はありますか？</strong> いつでもお知らせください。",
       btnEdit: "修正をリクエスト", ctaKakaoShort: "カカオ相談",
@@ -1963,7 +1969,7 @@
       pkBoth: "往返接送", pkOne: "仅单程", pkSelf: "自行前往",
       pickupNote: "※ 免费接送适用于90分钟以上且2位及以上客人的麦克坦岛内接送。",
       lblPickupTime: "接送时间 (当地时间)",
-      lblPickupPlace: "接送地点 / 航班号 (选填)",
+      lblPickupPlace: "接机地点 / 航班号", lblOneWayPlace: "单程地点（接或送）", errPickupTime: "请输入接送时间。", errPickupPlace: "请输入接送地点。",
       lblMemo: "备注 (精油、力度、行李等)",
       btnGenerate: "生成预约消息",
       altFormText: "想直接通过 Google 表单提交吗？",
@@ -1977,7 +1983,7 @@
       btnMap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>打开 Google 地图`,
       lblHours: "营业时间", valHours: "24小时全年无休",
       lblPhone: "电话咨询",
-      socialHeading: "通过官方渠道联系", chKakao: "KakaoTalk",
+      socialHeading: "联系我们", chKakao: "KakaoTalk",
       faqTitle: "常见问题",
       ownerNote: "<strong>需要继续调整吗？</strong> 欢迎随时提出修改意见。",
       btnEdit: "提出修改", ctaKakaoShort: "咨询",
@@ -2088,6 +2094,7 @@
     renderPackSelect();
     renderMenu();
     renderFaq();
+    syncPickupFields();
   }
 
   function updateGuestLabel() {
@@ -2106,8 +2113,7 @@
       }
     }
     $("#fTime").innerHTML = opts.join("");
-    $("#fPickupTime").innerHTML = opts.map((o) => o.replace(' selected', '')).join("");
-    $("#fPickupTime").value = "18:30";
+    $("#fPickupTime").value = "";
   }
 
   function renderMenu() {
@@ -2209,6 +2215,9 @@
     $("#pickupTimeWrap").style.display = isRound ? "flex" : "none";
     $("#pickupPlaceWrap").style.display = isSelf ? "none" : "flex";
     $("#pickupPlaceWrap").classList.toggle("full", !isRound);
+    const dict = I18N[state.lang];
+    $('label[for="fPickup"]').textContent = isRound ? dict.lblPickupPlace : dict.lblOneWayPlace;
+    $("#pickupRadios .radio-pill").forEach((b) => b.classList.toggle("active", b.dataset.val === state.pickupType));
   }
 
   $$("#pickupRadios .radio-pill").forEach((btn) => {
@@ -2232,6 +2241,8 @@
 
     if (!date) { $("#formError").textContent = dict.errDate; return; }
     if (!name) { $("#formError").textContent = dict.errName; $("#fName").focus(); return; }
+    if (state.pickupType === "pickup" && !pickupTime) { $("#formError").textContent = dict.errPickupTime; $("#fPickupTime").focus(); return; }
+    if (state.pickupType !== "self" && !place) { $("#formError").textContent = dict.errPickupPlace; $("#fPickup").focus(); return; }
     $("#formError").textContent = "";
 
     const courseListText = state.items.map((item) => {
