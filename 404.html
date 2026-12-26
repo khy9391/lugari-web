@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>페이지를 찾을 수 없습니다 — 루가리 뷰티 &amp; 스파</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#16120f" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #16120f;
+    --bg-elev: #211a15;
+    --gold: #d4af6e;
+    --gold-soft: #e6cb99;
+    --gold-line: rgba(212, 175, 110, 0.18);
+    --gold-dim: rgba(212, 175, 110, 0.38);
+    --text: #f5efe6;
+    --text-muted: #c8baaa;
+    --text-subtle: #9c8b7a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 44px) 24px calc(env(safe-area-inset-bottom) + 36px);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    background:
+      radial-gradient(ellipse 86% 52% at 50% -6%, rgba(212, 175, 110, 0.14), transparent 62%),
+      radial-gradient(ellipse 70% 44% at 50% 108%, rgba(212, 175, 110, 0.09), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+  .mark {
+    display: block;
+    width: 58px;
+    height: 58px;
+    border-radius: 13px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 110, 0.10);
+    margin-bottom: 18px;
+  }
+  .brand-name {
+    font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    padding-left: 0.30em;
+    color: var(--gold-soft);
+    line-height: 1.1;
+  }
+  .brand-sub {
+    margin-top: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+  }
+
+  /* Ornament */
+  .orn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 26px;
+    width: 160px;
+  }
+  .orn::before,
+  .orn::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim));
+  }
+  .orn::after { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+  .orn i {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    border: 1px solid var(--gold);
+    background: rgba(212, 175, 110, 0.18);
+  }
+
+  /* Main message */
+  .code {
+    margin: 0 0 14px;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.46em;
+    padding-left: 0.46em;
+    color: var(--gold);
+  }
+
+  .title {
+    margin: 0 0 18px;
+    font-family: "Noto Serif KR", "Bodoni Moda", Georgia, serif;
+    text-wrap: balance;
+    font-size: clamp(23px, 6.2vw, 30px);
+    font-weight: 600;
+    line-height: 1.48;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .desc {
+    margin: 0 auto 8px;
+    max-width: 340px;
+    text-wrap: balance;
+    font-size: 15px;
+    line-height: 1.78;
+    color: var(--text-muted);
+  }
+
+  .en {
+    margin: 0 0 36px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 13.5px;
+    letter-spacing: 0.03em;
+    color: var(--text-subtle);
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #1b140d;
+    box-shadow: 0 12px 30px rgba(212, 175, 110, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .btn-primary:hover { background: var(--gold-soft); }
+
+  .btn-ghost {
+    background: rgba(212, 175, 110, 0.05);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-soft);
+  }
+  .btn-ghost:hover { background: rgba(212, 175, 110, 0.12); border-color: var(--gold); }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--gold-soft);
+    outline-offset: 3px;
+  }
+
+  .foot {
+    margin-top: 44px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--text-subtle);
+    opacity: 0.9;
+  }
+
+  @media (min-width: 560px) {
+    .actions {
+      flex-direction: row;
+      justify-content: center;
+      max-width: none;
+    }
+    .btn { min-width: 176px; padding: 14px 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wrap { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <img class="mark" src="/favicon.svg" alt="루가리 뷰티 &amp; 스파" width="58" height="58" />
+      <span class="brand-name">LUGARI</span>
+      <span class="brand-sub">CEBU MACTAN</span>
+    </header>
+
+    <div class="orn" aria-hidden="true"><i></i></div>
+
+    <p class="code">404</p>
+    <h1 class="title">요청하신 페이지를 찾을 수 없습니다</h1>
+    <p class="desc">주소가 바뀌었거나 삭제된 페이지입니다.<br />아래 버튼으로 홈으로 돌아가실 수 있어요.</p>
+    <p class="en" lang="en">This page could not be found.</p>
+
+    <nav class="actions" aria-label="이동">
+      <a class="btn btn-primary" href="https://lugarispa.com/">홈으로 돌아가기</a>
+      <a class="btn btn-ghost" href="https://pf.kakao.com/_xiNwbX">카카오톡 문의하기</a>
+    </nav>
+
+    <footer class="foot">LG Garden Walk 2F · Mactan, Cebu · 24시간 연중무휴</footer>
+  </main>
+</body>
+</html>

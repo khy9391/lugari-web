@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Lugari Beauty &amp; Spa">
+  <defs>
+    <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6cb99"/>
+      <stop offset="1" stop-color="#d4af6e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="13.5" fill="#16120f"/>
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="13.5" fill="none" stroke="#d4af6e" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="7.6" y="7.6" width="48.8" height="48.8" rx="9.2" fill="none" stroke="#d4af6e" stroke-opacity="0.16" stroke-width="0.7"/>
+  <g fill="url(#lgGold)">
+    <rect x="21.1" y="14.5" width="13.4" height="1.9"/>
+    <rect x="25.6" y="16.4" width="4" height="33.6"/>
+    <rect x="25.6" y="46.6" width="17.2" height="3.4"/>
+    <rect x="40.8" y="41.4" width="2" height="8.6"/>
+  </g>
+</svg>
